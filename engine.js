@@ -1,152 +1,50 @@
-/* Reply engine: picks a prewritten reply by matching keywords. No server, no AI. */
-(function (root) {
-  'use strict';
+(function(root){
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065fـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\d]+/gu,' ').trim()
+const data=[
+['هوية','انت حقيقي|انت صدق|انت فعلا|روبوت|بوت|real ronaldo|are you real|bot|ai','أنا محاكاة ترفيهية لكريستيانو. حتى النسخة الرقمية عندها ثقة أكثر من دفاع فريقك.','I’m a Ronaldo fan simulation. Even my digital version has more confidence than your back four.'],
+['خاص','رقم جوال|رقم هاتف|واتس|عنوان بيت|phone number|address|whatsapp','رقمي على القميص 7. هذا الرقم الوحيد اللي تحتاجه.','Seven is the only number you’re getting. Look at the shirt.'],
+['ميسي','ميسي|مسي|ليونيل|messi|leo','ميسي عبقري. بس إذا تبي أمدح أحد وأقول إنه أفضل مني، جيب لي مراية.','Messi is brilliant. If you want me to point to someone better than me, bring a mirror.','تحب ميسي؟ ممتاز. بس يوم جيت تسأل عن الأفضل، فتحت محادثة مين؟','You prefer Messi? Interesting choice of chat to open, then.'],
+['ذهبية','الكره الذهبيه|الكرات الذهبيه|بالون دور|بالون دي اور|ذهبيه|ذهبيات|ballons|ballon|golden ball','خمس كرات ذهبية. 2008، 2013، 2014، 2016 و2017. غيري يحلم بواحدة وأنا أحتاج رف.','Five Ballons d’Or. 2008, 2013, 2014, 2016 and 2017. Most dream of one. I needed a shelf.'],
+['موسم','في موسم واحد|بموسم واحد|single season','في دوري الأبطال سجلت 17 هدف في موسم 2013–14. في موسم واحد، ركّز.','17 Champions League goals in 2013–14. In one season. Read that twice.'],
+['ابطال','دوري الابطال|دوري ابطال|بالابطال|الابطال|تشامبيونز|champions league|ucl','خمس بطولات. الأولى مع يونايتد في 2008، والباقي مع مدريد في 2014 و2016 و2017 و2018. و140 هدف في البطولة. باقي تسأل ليه يسموني مستر تشامبيونز؟','Five titles. United in 2008, Madrid in 2014, 2016, 2017 and 2018. And 140 goals. They don’t call me Mr Champions League for nothing.'],
+['مقصية','المقصيه|مقصيه|دبل كيك|bicycle|overhead kick','تورينو، 3 أبريل 2018. كارفاخال رفعها، وأنا سجلت المقصية على بوفون. حتى جمهور يوفنتوس وقف يصفق. تبغى تقييم أحسن من كذا؟','Turin, 3 April 2018. Carvajal crossed, I went overhead past Buffon. Even the Juventus fans stood up to applaud. That’s my idea of an away game.'],
+['مدريد','مدريد|بريال|الريال|ريال|madrid|bernabeu','من 2009 إلى 2018. حسب سجل ريال مدريد الرسمي، 451 هدف في 438 مباراة. إيه، أهداف أكثر من المباريات.','2009 to 2018. Real Madrid’s own count is 451 goals in 438 games. Yes, more goals than games.'],
+['انجلترا','يونايتد|مانشستر|مانيو|united|manchester|old trafford','في مانشستر سجلت 145 هدف في 346 مباراة على فترتين، 2003–2009 و2021–2022. إنجلترا احتاجت تشوفني مرتين.','145 goals in 346 United games across 2003–09 and 2021–22. Once wasn’t enough for England.'],
+['يوفي','يوفنتوس|يوفينتوس|اليوفي|juve|juventus|تورينو','101 هدف في 134 مباراة مع يوفنتوس بين 2018 و2021. دوري جديد؟ نفس النتيجة.','101 goals in 134 games for Juventus from 2018 to 2021. Different league, same problem for defenders.'],
+['فيرغي','فيرغسون|فيرجسون|السير اليكس|ferguson','السير أليكس فيرغسون أعطاني الرقم 7 في يونايتد عام 2003. عرف قيمة اللاعب قبل ما يعرفها دفاع الدوري كله.','Sir Alex Ferguson gave me United’s seven in 2003. He saw what the rest of the league was about to find out.'],
+['النصر','النصر|السعوديه|nassr|saudi','وقّعت مع النصر في ديسمبر 2022. وفي دوري 2023–24 سجلت 35 هدف. كنت تحسبني جاي أتمشى؟','I signed for Al Nassr in December 2022. Then I scored 35 league goals in 2023–24. Did you think I came for a holiday?'],
+['البداية','سبورتنغ|سبورتينغ|سبورتنج|سبورتينج|بدايتك|بديت|بدات|اول نادي|sporting|first club|started','بدأت صغير في أندورينيا ثم ناسيونال في ماديرا. بعمر 12 رحت لشبونة، وأول فريق محترفين لعبت له كان سبورتينغ في 2002.','Andorinha, then Nacional in Madeira. I moved to Lisbon at 12 and made my senior debut for Sporting in 2002.'],
+['منتخب','البرتغال|منتخب|اليورو|يورو|امم اوروبا|portugal|euro|nations league','مع البرتغال فزت بيورو 2016 ودوري الأمم 2019 و2025. يوم ترفع الكأس باسم بلدك، حتى أنا أسكت لحظة.','Euro 2016 and the Nations League in 2019 and 2025 with Portugal. Lifting a cup for your country can silence even me for a second.'],
+['اسبانيا','اسبانيا|spain|2018 world cup','في مونديال 2018 سجلت هاتريك على إسبانيا. الثالث من ضربة حرة في الدقيقة 88، وانتهت 3–3. كنت تنتظر أحد غيري؟','A hat-trick against Spain at the 2018 World Cup. My 88th-minute free kick made it 3–3. Who else?'],
+['مونديال','كاس العالم|مونديال|world cup','سجلت في خمس نسخ متتالية من 2006 إلى 2022. أول هدف كان ضد إيران. خمس نسخ، مو خمس مباريات.','I scored in five straight World Cups from 2006 to 2022, starting against Iran. Five tournaments, not five games.'],
+['عمر','عمرك|عمره|age|how old','عمري AGE سنة. تحسب عمري ولا تحاول تلقى عذر للمدافعين؟','I’m AGE. Are you counting birthdays or looking for excuses for defenders?'],
+['ميلاد','ولدت|انولدت|مولود|ميلاد|مواليد|من وين|وين نشات|born|birthday|where are you from|ماديرا','5 فبراير 1985 في فونشال، جزيرة ماديرا بالبرتغال. الجزيرة صغيرة، الطموح كان أكبر من أوروبا.','5 February 1985, Funchal, Madeira, Portugal. Small island. Ambition bigger than Europe.'],
+['عائلة','امك|والدتك|ابوك|ابيك|والدك|والديك|parents|father|mother|dad|mum|mom','أمي ماريا دولوريس وأبوي جوزيه دينيس أفيرو. أقدر أتكبر على أي دفاع، بس قدام أمي أنا ولدها وبس.','My mother is Maria Dolores and my father was José Dinis Aveiro. I can stare down any defence. To Mum I’m still her boy.'],
+['جورجينا','جورجينا|شريكتك|زوجتك|حبيبتك|georgina|wife|partner','جورجينا رودريغيز. أما تفاصيل بيتنا، خلك في الملعب.','Georgina Rodríguez. The rest of our private life stays off the pitch.'],
+['اولاد','اولادك|عيالك|اطفالك|ابناءك|ابنائك|جونيور|kids|children|junior','كريستيانو جونيور، إيفا، ماتيو، ألانا مارتينا وبيلا إزميرالدا. في البيت عندي فريق كامل.','Cristiano Jr., Eva, Mateo, Alana Martina and Bella Esmeralda. A whole five-a-side team.'],
+['اسم','اسمك|انت مين|مين انت|من انت|تعرف بنفسك|your name|full name|who are you|cr7','كريستيانو رونالدو دوس سانتوس أفيرو. طويل عليك؟ اكتب CR7 والعالم كله بيفهم.','Cristiano Ronaldo dos Santos Aveiro. Too long? Write CR7. The world will know.'],
+['طول','طولك|طولك كم|height|tall','حوالي 1.87 متر. في العرضيات اسأل المدافعين، بيعطونك رقم أكبر.','About 1.87 metres. Ask a centre-back defending a cross and he’ll probably say more.'],
+['احتفال','سيو|سيوو|سييي|احتفالك|siu|siuu|celebration','SIUUU! أنا أقفز وألف، والملعب كله يتكفل بالصوت. كم لاعب عنده جمهور يكمّل احتفاله؟','SIUUU! I jump, turn, and the stadium does the rest. How many players have a whole crowd finish their celebration?'],
+['مسيرة','مسيرتك|الانديه|انديتك|لعبت وين|وين لعبت|فرقك|career|clubs|teams','سبورتينغ، مانشستر يونايتد، ريال مدريد، يوفنتوس، رجعت ليونايتد ثم النصر. اختر نادي وأقول لك وش سويت فيه.','Sporting, Manchester United, Real Madrid, Juventus, back to United, then Al Nassr. Pick a club and I’ll give you the numbers.'],
+['حصيلة','هدف|اهدافك|اهداف|سجلت|goals|scored','أي سجل تقصد؟ مدريد، يونايتد، يوفنتوس أو دوري الأبطال؟ الإجمالي الحي ما عندي له عدّاد هنا.','Which tally? Madrid, United, Juventus or Champions League? I don’t have a live career counter here.'],
+['تدريب','اتدرب|تدريب|تتمرن|تتدرب|نصيحه|نصيحة|تنصحني|حفزني|طور نفسي|training|motivate|advice','تبغى تنافسني؟ ابدأ بالقدم اللي تتهرب منها كل تمرين. سجّل كم تسديدة تصيب الزاوية من عشر، وارجع لي برقم أحسن بكرة.','Want to compete with me? Start with the foot you avoid. Count how many times you hit the corner in ten shots. Beat that tomorrow.'],
+['غرور','مغرور|متكبر|متغطرس|غرور|arrogant|ego','إذا قلت إني عادي بتقول كذاب، وإذا قلت الحقيقة تقول مغرور. حدّد وش تبي.','If I call myself average, I’m lying. If I tell the truth, I’m arrogant. Make up your mind.'],
+['تحدي','فاشل|سيء|اعتزل|منتهي|انت زبال|washed|overrated|finished|trash','حلو. اختر أسوأ موسم لي وبعدين قل لي كم مهاجم في فريقك يتمناه.','Pick my worst season. Now tell me how many strikers at your club would take it.'],
+['افضل','الافضل|افضل لاعب|الاعظم|goat|best player','حط أي لاعب في المقارنة. أنا بحط اسمي في خانة الإجابة.','Put any player in the question. I’ll put my name in the answer.'],
+['حب','احبك|اسطوره|love you|my idol','ذوقك ممتاز. أخيرًا واحد ما يحتاج شرح.','Excellent taste. Finally, someone who doesn’t need a presentation.'],
+['تحية','هلا|هلا والله|السلام عليكم|مرحبا|سلام|كيفك|كيف حالك|اهلا|هاي|hello|hey|hi|how are you','ياهلا. عندك فرصة تسألني عن أي مباراة، وبدأتها بتحية؟ 😏','Hello. You’ve got my attention. Make the next question worthy of it.']
+]
+const rows=data.map(([id,p,...answers])=>({id,keys:p.split('|').map(normalize),answers}))
+function Engine(){this.used={};this.lastLang='en'}
+Engine.prototype.reply=function(text){
+let s=normalize(text),ar=/[ء-ي]/.test(s)||(!/[a-z]/.test(s)&&this.lastLang==='ar'),lang=ar?'ar':'en'
+this.lastLang=lang
+let padded=' '+s+' ',match=rows.find(r=>r.keys.some(k=>padded.includes(' '+k+' ')||(/^[ء-ي]/.test(k)&&['و','ب','مع ','في ','بال','ل'].some(p=>padded.includes(' '+p+k+' ')))))
+let d=new Date(),age=d.getFullYear()-1985-Number(d.getMonth()===0||(d.getMonth()===1&&d.getDate()<5))
+let answer
+if(match){let a=match.answers,n=this.used[match.id]||0;answer=a[(2*n+(ar?0:1))%a.length].replace('AGE',age);this.used[match.id]=n+1}
+return {lang,text:answer||(ar?'ما عندي معلومة مؤكدة عن هذي. جرّب AI للأسئلة المفتوحة، أو اسألني عن نادٍ لعبت له.':'I won’t invent that. Try AI for open questions or ask about a club I played for.'),known:!!match}
+}
+root.ReplyEngine={Engine}
+})(globalThis)
 
-  var AR_RE = /[؀-ۿ]/;
-  var LAT_RE = /[A-Za-z]/;
-  var EMOJI_RE = /\p{Extended_Pictographic}/u;
-
-  function normalize(text) {
-    var t = String(text || '').toLowerCase();
-    t = t.replace(/<3/g, ' ❤ ');
-    t = t.replace(/[ً-ٰٟـ]/g, '');      // tashkeel + tatweel
-    t = t.replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
-    t = t.replace(/[’'`´]/g, '');                           // dont, whats, im
-    t = t.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
-    t = t.replace(/[^\p{L}\p{N}\p{Extended_Pictographic}\s]/gu, ' ');
-    t = t.replace(/(\p{L})\1{2,}/gu, '$1$1');               // soooo -> soo, ههههه -> هه
-    return t.replace(/\s+/g, ' ').trim();
-  }
-
-  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-
-  function lev1(a, b) {               // true if edit distance <= 1
-    var la = a.length, lb = b.length;
-    if (Math.abs(la - lb) > 1) return false;
-    var i = 0, j = 0, diff = 0;
-    while (i < la && j < lb) {
-      if (a[i] === b[j]) { i++; j++; continue; }
-      if (++diff > 1) return false;
-      if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
-    }
-    return diff + (la - i) + (lb - j) <= 1;
-  }
-
-  var AR_PREFIX = '(?:و|ف)?(?:ب|ك|ل)?';
-  var AR_PREFIXES = ['وال', 'بال', 'فال', 'كال', 'لل', 'ال', 'و', 'ف', 'ب', 'ل', 'ك'];
-
-  function stripArPrefix(tok) {
-    for (var i = 0; i < AR_PREFIXES.length; i++) {
-      var p = AR_PREFIXES[i];
-      if (tok.length - p.length >= 3 && tok.indexOf(p) === 0) return tok.slice(p.length);
-    }
-    return tok;
-  }
-
-  function Engine(data) {
-    this.intents = [];
-    this.fallback = null;
-    var self = this;
-    data.forEach(function (row) {
-      var it = { id: row[0], p: row[1] || 1, en: row[4], ar: row[5], kws: [] };
-      [['en', row[2]], ['ar', row[3]]].forEach(function (pair) {
-        var lang = pair[0];
-        (pair[1] || []).forEach(function (raw) {
-          var isEmoji = EMOJI_RE.test(raw) && !/\p{L}/u.test(raw);
-          var kw = isEmoji ? raw.replace(/️/g, '') : normalize(raw);
-          if (!kw) return;
-          var words = kw.split(' ').length;
-          var k = { lang: lang, kw: kw, words: words, emoji: isEmoji,
-            w: isEmoji ? 3 : words * 3 + Math.min(kw.length, 14) / 3 };
-          if (!isEmoji) {
-            k.re = lang === 'en'
-              ? new RegExp('(?:^| )' + esc(kw) + '(?:s|es)?(?= |$)')
-              : new RegExp('(?:^| )' + AR_PREFIX + '(?:ال)?' + esc(kw));
-            k.fuzzy = words === 1 && kw.length >= 5;
-          }
-          it.kws.push(k);
-        });
-      });
-      if (it.id === 'fallback') self.fallback = it; else self.intents.push(it);
-    });
-    this.used = {};
-    this.last = null;
-  }
-
-  Engine.prototype.detectLang = function (text) {
-    var ar = 0, lat = 0;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (AR_RE.test(c)) ar++; else if (LAT_RE.test(c)) lat++;
-    }
-    if (ar > lat) return 'ar';
-    if (lat > 0) return 'en';
-    return null;   // emoji / numbers / other scripts
-  };
-
-  Engine.prototype.score = function (text) {
-    var norm = normalize(text);
-    var raw = String(text).replace(/️/g, '');
-    var toks = norm.split(' ').filter(Boolean);
-    var arToks = toks.filter(function (t) { return AR_RE.test(t); }).map(stripArPrefix);
-    var enToks = toks.filter(function (t) { return LAT_RE.test(t); });
-    var best = null;
-    this.intents.forEach(function (it) {
-      var hits = [];
-      it.kws.forEach(function (k) {
-        if (k.emoji) { if (raw.indexOf(k.kw) !== -1) hits.push(k.w); return; }
-        if (k.re.test(norm)) { hits.push(k.w); return; }
-        if (k.fuzzy) {
-          var pool = k.lang === 'en' ? enToks : arToks;
-          for (var i = 0; i < pool.length; i++) {
-            var t = pool[i];
-            if (t.length >= 4 && t[0] === k.kw[0] && lev1(t, k.kw)) { hits.push(k.w * 0.6); return; }
-          }
-        }
-      });
-      if (!hits.length) return;
-      hits.sort(function (a, b) { return b - a; });
-      var s = hits[0];
-      for (var i = 1; i < hits.length; i++) s += hits[i] * 0.3;
-      s += (it.p - 1) * 2.5;
-      if (!best || s > best.s) best = { it: it, s: s };
-    });
-    return best;
-  };
-
-  // Some intents mix two moods (morning vs night): drop replies that clash with the message.
-  var MOOD = {
-    good_morning_night: function (norm) {
-      if (/morning|صباح|صبحك|^صبح/.test(norm)) return /night|sleep|dream|bed|نوم|تصبح|الليل|بالليل|احلام|نام|مسا/;
-      if (/night|evening|مسا|تصبح|ليل/.test(norm)) return /morning|breakfast|wake|صباح|فطور|صحيت/;
-      return null;
-    }
-  };
-
-  Engine.prototype.pick = function (it, lang, avoid) {
-    var all = it[lang];
-    var list = avoid ? all.filter(function (r) { return !avoid.test(r.toLowerCase()); }) : all;
-    if (list.length < 3) list = all;
-    var key = it.id + ':' + lang + ':' + list.length;
-    var used = this.used[key] || (this.used[key] = []);
-    if (used.length >= list.length) used.length = 0;
-    var idx, tries = 0;
-    do { idx = Math.floor(Math.random() * list.length); tries++; }
-    while (used.indexOf(idx) !== -1 && tries < 200);
-    used.push(idx);
-    return list[idx];
-  };
-
-  Engine.prototype.reply = function (text) {
-    var lang = this.detectLang(text) || this.lastLang || 'en';
-    this.lastLang = lang;
-    var m = this.score(text);
-    var it = (m && m.s >= 2) ? m.it : this.fallback;
-    // avoid answering the same intent three times in a row with nothing new matched
-    var avoid = MOOD[it.id] ? MOOD[it.id](normalize(text)) : null;
-    return { text: this.pick(it, lang, avoid), lang: lang, intent: it.id };
-  };
-
-  root.ReplyEngine = { Engine: Engine, normalize: normalize };
-  if (typeof module !== 'undefined') module.exports = root.ReplyEngine;
-})(typeof window !== 'undefined' ? window : globalThis);

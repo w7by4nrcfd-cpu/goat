@@ -25,6 +25,7 @@
 .intro .actions>*{display:grid;place-items:center;background:#292e35;flex:1;color:white;text-decoration:none;padding:10px 0;border-radius:10px;font-size:14px;font-weight:600}
 @media(max-width:470px){.top button[data-fun]{display:none}.name{font-size:clamp(14px,4.2vw,17px)}}
 @media(max-width:355px){.round{width:32px;height:32px}.top{gap:5px;padding-inline:6px}}
+#aiMode{font:600 12px system-ui;white-space:nowrap;border:1px solid #454e62;border-radius:20px;padding:9px;color:#b5caff}#aiMode[aria-pressed=true]{background:#b5caff;color:#121623}@media(max-width:360px){.name{font-size:13px}.ava.sm{width:32px;height:32px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -53,7 +54,7 @@
       <div class="name"><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo</a></div>
       <div class="sub">cristiano</div><span hidden id="statusText"></span>
     </div>
-    <button class="round" data-fun="call" aria-label="Call">
+    <button id="aiMode" type="button" aria-pressed="false" title="Open questions via Puter">AI off</button><button class="round" data-fun="call" aria-label="Call">
       <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
     <button class="round" data-fun="video" aria-label="Video call">
@@ -89,14 +90,15 @@
     </div>
     <button type="submit" class="send" id="send" hidden>Send</button>
   </form>
-  <p class="foot">Simulated chat · Not affiliated with Cristiano Ronaldo · Chat history is saved in this browser.</p>
+  <p class="foot">Simulated chat · Not affiliated with Cristiano Ronaldo · Local history · AI mode shares new chats with Puter.</p>
 </main>
 
-<script src="engine.js"></script>
-<script src="app.js"></script>
+<script src="engine.js?v=7c"></script>
+<script src="app.js?v=7c"></script>
 <script>function showProfile(){if(document.querySelectorAll(".chat .msg").length<=1) document.getElementById("scroll").scrollTo({top:0,behavior:"instant"})}showProfile();document.getElementById("backBtn").addEventListener("click",showProfile)</script>
 </body>
 </html>
+
 
 
 

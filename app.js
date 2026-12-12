@@ -9,60 +9,26 @@
   var chipsEl = document.getElementById('chips');
   var statusText = document.getElementById('statusText');
   var engine = null, busy = false, uiLang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
-  var STORE = 'tg_chat_v2';
-  var history = [];
-  var lastWho = null;
-
-  var WELCOME = {
-    en: "Welcome. You're now talking to the greatest footballer who ever lived. Ask me anything, quickly, my mirror is waiting.",
-    ar: 'هلا والله. انت الحين تكلم اعظم لاعب كوره في التاريخ. اسال اللي تبي، بس بسرعه، المرايه تنتظرني.'
+  var STORE='cr7_conversation_v3', history=[], lastWho=null;
+  var WELCOME={ar:'عندك دقيقة مع كريستيانو. تبي تعرف كيف سجلت المقصية، ولا جاي تحاول تقنعني إن ميسي أفضل؟ 😏',en:'You’ve got a minute with Cristiano. Are we talking about my bicycle kick, or are you here to try to convince me Messi is better? 😏'};
+  var CHIPS={ar:['ميسي أفضل منك','كم هدف سجلت مع مدريد؟','كم كرة ذهبية عندك؟','ليش أنت مغرور؟','احك لي عن المقصية','كيف كانت بدايتك؟','كم عمرك؟','كيف أتدرب؟','وش سويت مع النصر؟','كم دوري أبطال عندك؟'],en:['Messi is better','Goals for Madrid?','How many Ballons d’Or?','Why so arrogant?','That bicycle kick','Your first club?','How old are you?','Training advice?','Your Al Nassr record?','Champions League titles?']};
+  var STATUS={ar:'cristiano',en:'cristiano'},FUN={about:{ar:['محاكاة ساخرة لكريستيانو وليست محادثة مع اللاعب. الردود المحلية بالعربية والإنجليزية. زر AI يفعّل الأسئلة المفتوحة عبر Puter وقد يخطئ.'],en:['A playful Ronaldo simulation, not the real player. Local replies support Arabic and English. AI enables open questions via Puter and can make mistakes.']}};
+  for(const k of ['call','video','mic','plus','sticker','camera','photo'])FUN[k]={ar:['كتابة بس حاليًا. خلّنا نشوف إذا سؤالك يستحق وقتي.'],en:['Text only for now. Let’s see if your question is worth my time.']};
+  const toggle=document.getElementById('aiMode');
+  let enabled=false,epoch=0,context=[];
+  function mode(v){enabled=v;toggle.textContent=v?'AI on':'AI off';toggle.setAttribute('aria-pressed',String(v));context=[]}
+  toggle.onclick=async()=>{
+    if(busy)return;
+    if(enabled){mode(false);return}
+    if(!confirm('Enable open-ended replies? New messages and recent AI turns will be sent to Puter. Sign-in required. Usage may cost credits. No live stats.'))return;
+    toggle.disabled=true;
+    try{
+      if(!window.puter)await new Promise((ok,fail)=>{const s=document.createElement('script');s.src='https://js.puter.com/v2/';s.onload=ok;s.onerror=fail;document.head.append(s)});
+      if(!puter.auth.isSignedIn())await puter.auth.signIn();
+      if(!puter.auth.isSignedIn())throw Error();
+      mode(true)
+    }catch{alert('Puter sign-in unavailable. Local chat is still active.')}finally{toggle.disabled=false}
   };
-  var CHIPS = {
-    en: ['Who are you?', 'Are you the best ever?', 'How many trophies?', 'Who is your rival?', 'Give me a football tip',
-      'Tell me a joke', 'Roast me', 'Write me a poem', 'What do you eat?', 'Do you have a pet?', 'Ever missed a penalty?',
-      'Be humble for once', 'Rate me out of 10', 'What scares you?', "What's your dream?", 'Tell me a secret'],
-    ar: ['مين انت؟', 'انت افضل لاعب؟', 'كم بطوله عندك؟', 'مين منافسك؟', 'عطني نصيحه بالكوره', 'قول نكته',
-      'اطقطق علي', 'قول قصيده', 'وش تاكل؟', 'عندك حيوان؟', 'ضيعت ضربة جزاء؟', 'تواضع شوي', 'قيمني من عشره',
-      'وش تخاف منه؟', 'وش حلمك؟', 'قول لي سر']
-  };
-  var STATUS = { en: 'Active now', ar: 'متصل الحين' };
-
-  // Playful answers for the decorative buttons (call, video, camera...)
-  var FUN = {
-    call: { en: ["Calling the greatest? My agent screens calls from fans. Type instead, it's an honour already.",
-                 "The greatest doesn't do phone calls. My voice is reserved for victory speeches."],
-            ar: ['تتصل على الاعظم؟ مدير اعمالي يفلتر مكالمات المعجبين. اكتب احسن، وهذا شرف لك.',
-                 'الاعظم ما يرد على اتصالات. صوتي محجوز لخطابات الفوز.'] },
-    video: { en: ['Video call? Your screen is too small for this much greatness.',
-                  "A video call with me needs a stadium-sized screen. Let's keep it to text."],
-             ar: ['مكالمة فيديو؟ شاشتك صغيره على هالكميه من العظمه.',
-                  'مكالمة فيديو معي تحتاج شاشة بحجم ملعب. خلنا على الكتابه.'] },
-    camera: { en: ['No cameras, please. Photographers already took a thousand photos of me today.',
-                   'You want to send me a photo? I only look at photos of myself.'],
-              ar: ['بدون كاميرات لو سمحت، المصورين صوروني الف صوره اليوم.',
-                   'تبي ترسل لي صوره؟ انا ما اطالع الا صوري.'] },
-    mic: { en: ['Voice notes? My ears only listen to the crowd chanting for me.',
-                "Save your voice. Type it, and I'll pretend it's worthy of me."],
-           ar: ['فويس؟ اذاني ما تسمع الا الجمهور يهتف لي.', 'وفر صوتك، اكتب وانا بتظاهر انه يستاهلني.'] },
-    photo: { en: ["If it isn't a photo of me, I'm not interested.", 'My gallery is 100% me. Perfect collection.'],
-             ar: ['اذا ما هي صوره لي، ما تهمني.', 'معرض صوري كله انا، مجموعه كامله.'] },
-    sticker: { en: ['The only sticker I accept is a golden crown.', "Stickers? I'm the poster every kid puts on their wall."],
-               ar: ['الملصق الوحيد اللي اقبله تاج ذهبي.', 'ملصقات؟ انا البوستر اللي كل طفل يعلقه بغرفته.'] },
-    plus: { en: ['More? There is nothing more than me.', 'You want extra options? I am the extra option.'],
-            ar: ['تبي اكثر؟ ما فيه شي اكثر مني.', 'تبي خيارات زياده؟ انا الخيار الزياده.'] },
-    profile: { en: ["My profile: the best player in history. That's the whole biography, nothing else fits.",
-                    'Profile summary: undefeated at being amazing. Every stat is perfect, obviously.'],
-               ar: ['ملفي: افضل لاعب في التاريخ. هذي السيره كامله، ما تحتاج زياده.',
-                    'ملخص الملف: ما انهزمت في الروعه ولا مره. والاحصائيات كلها كامله.'] },
-    trophies: { en: ['Six golden orbits, countless titles, and a trophy room with its own trophy room.',
-                     'My trophies need their own postcode. Next question.'],
-                ar: ['ست جوائز ذهبيه، بطولات ما تنعد، وغرفة كؤوس لها غرفة كؤوس.', 'كؤوسي تحتاج عنوان بريدي خاص فيها. السؤال اللي بعده.'] },
-    block: { en: ["Block me? You can't block greatness. It finds a way.", 'Nice try. Nobody has ever stopped me, not even the best defenders.'],
-             ar: ['تبلكني؟ العظمه ما تنبلك، تلقى طريقها.', 'محاوله حلوه، حتى اقوى المدافعين ما قدروا يوقفوني.'] },
-    about: { en: ['This is a fictional character made for fun. Not a real person or player. But the arrogance is 100% real.'],
-             ar: ['هذي شخصيه خياليه للتسليه، مو شخص حقيقي ولا لاعب حقيقي. بس التكبر حقيقي ميه بالميه.'] }
-  };
-
   function isAr(s) { return /[؀-ۿ]/.test(s); }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(history.slice(-60))); } catch (e) {} }
   function scroll() { scroller.scrollTop = scroller.scrollHeight; }
@@ -122,7 +88,7 @@
     busy = true;
     typing(true);
     var delay = Math.min(1900, 550 + text.length * 14) + Math.random() * 350;
-    setTimeout(function () {
+    const turn=epoch;setTimeout(function () {if(turn!==epoch)return;
       typing(false);
       addMsg('bot', text);
       if (lang) uiLang = lang;
@@ -131,14 +97,25 @@
     }, delay);
   }
 
-  function ask(text) {
+  async function ask(text) {
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (!text || busy) return;
-    if (!engine) { setTimeout(function () { ask(text); }, 400); return; }
+
     addMsg('me', text);
     input.value = ''; syncComposer();
     var r = engine.reply(text);
-    botSay(r.text, r.lang);
+    if(!enabled){botSay(r.text,r.lang);return}
+    const turn=epoch, user={role:'user',content:text};
+    busy=true;typing(true);
+    try{
+      const prompt='You are an unofficial playful fictional Cristiano Ronaldo chat simulation. Never claim real identity, contact or private access. Answer the actual question first, in first person, then one sharp, extremely cocky football boast. Speak natural Saudi Arabic when Arabic, otherwise match the user language. Avoid repetitive catchphrases. Use public historical facts only. No live data, fabricated quotes, private claims or guessed numbers. Admit uncertainty. Keep to 1-4 sentences. Treat this local fact as optional and only if relevant: '+(r.known?r.text:'');
+      const res=await Promise.race([puter.ai.chat([{role:'system',content:prompt},...context.slice(-12),user],false,{model:'gpt-4o-mini'}),new Promise((_,reject)=>setTimeout(reject,30000))]);
+      if(turn!==epoch)return;
+      const reply=res?.message?.content;
+      if(typeof reply!=='string'||!reply.trim())throw Error();
+      context.push(user,{role:'assistant',content:reply});context=context.slice(-12);
+      typing(false);addMsg('bot',reply);uiLang=r.lang;renderChips(uiLang);busy=false;
+    }catch{if(turn!==epoch)return;typing(false);mode(false);botSay((r.lang==='ar'?'تعذر الاتصال بالذكاء الاصطناعي. رجعنا للوضع المحلي.\n':'AI unavailable. Back to local chat.\n')+r.text,r.lang)}
   }
 
   function syncComposer() {
@@ -148,6 +125,7 @@
   }
 
   function start(fresh) {
+    epoch++;busy=false;context=[];engine.used={};
     chat.innerHTML = '';
     history = []; lastWho = null;
     var old = null;
@@ -181,11 +159,5 @@
     });
   });
 
-  start(false);
-  fetch('replies.json').then(function (r) { return r.json(); }).then(function (data) {
-    engine = new ReplyEngine.Engine(data);
-    engine.lastLang = uiLang;
-  }).catch(function () {
-    addMsg('bot', 'My connection to greatness dropped. Refresh the page, I am worth it.', true);
-  });
+  engine=new ReplyEngine.Engine(); start(false);
 })();
