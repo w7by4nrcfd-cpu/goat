@@ -5,56 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Greatest · Chat with a fictional football legend</title>
 <meta name="description" content="Chat with The Greatest, a fictional, hilariously arrogant football star. He answers in English and Arabic. Entertainment only, not a real person.">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#0b0d12">
 <meta property="og:title" content="The Greatest · Chat with a fictional football legend">
 <meta property="og:description" content="Ask him anything. He will tell you he's the best. Fictional character, entertainment only.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Cpath d='M12 44 L16 20 L26 32 L32 16 L38 32 L48 20 L52 44 Z' fill='%23f5c451'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23141824'/%3E%3Cpath d='M14 44 L18 22 L27 33 L32 17 L37 33 L46 22 L50 44 Z' fill='%23f5c451'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7a1"/><stop offset=".55" stop-color="#f5c451"/><stop offset="1" stop-color="#c98f14"/>
+    </linearGradient>
+    <symbol id="face" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#141a2b"/>
+      <circle cx="50" cy="50" r="50" fill="url(#bgGlow)"/>
+      <path d="M22 66 L28 30 L41 47 L50 22 L59 47 L72 30 L78 66 Z" fill="url(#gold)"/>
+      <rect x="22" y="68" width="56" height="9" rx="3" fill="url(#gold)"/>
+      <circle cx="28" cy="29" r="4" fill="#fff3c4"/><circle cx="50" cy="20" r="4.5" fill="#fff3c4"/><circle cx="72" cy="29" r="4" fill="#fff3c4"/>
+      <circle cx="50" cy="56" r="5" fill="#141a2b"/>
+    </symbol>
+    <radialGradient id="bgGlow" cx=".5" cy=".35" r=".7">
+      <stop offset="0" stop-color="#2a3557"/><stop offset="1" stop-color="#121726"/>
+    </radialGradient>
+    <symbol id="badge" viewBox="0 0 24 24">
+      <path d="M12 1.5l2.6 2 3.2-.4 1.2 3 3 1.2-.4 3.2 2 2.5-2 2.6.4 3.2-3 1.2-1.2 3-3.2-.4-2.6 2-2.5-2-3.2.4-1.2-3-3-1.2.4-3.2-2-2.6 2-2.5-.4-3.2 3-1.2 1.2-3 3.2.4z" fill="url(#gold)"/>
+      <path d="M7 15.5l1.2-6 2.4 2.8L12 7.5l1.4 4.8 2.4-2.8 1.2 6z" fill="#1a1406"/>
+    </symbol>
+  </defs>
+</svg>
 
 <main class="app">
   <header class="top">
-    <div class="avatar" aria-hidden="true">
-      <svg viewBox="0 0 96 96">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d39b1f"/>
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="56" r="30" fill="#141a2b" stroke="url(#g1)" stroke-width="3"/>
-        <path d="M48 36 l9 6.5 -3.4 10.6 h-11.2 l-3.4 -10.6z" fill="url(#g1)"/>
-        <path d="M30 62 l8 -4 M66 62 l-8 -4 M40 78 l3 -8 M56 78 l-3 -8 M38 44 l-10 -2 M58 44 l10 -2" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M24 26 L28 8 L38 18 L48 4 L58 18 L68 8 L72 26 Z" fill="url(#g1)"/>
-        <circle cx="28" cy="8" r="3" fill="#fff3c4"/><circle cx="48" cy="4" r="3" fill="#fff3c4"/><circle cx="68" cy="8" r="3" fill="#fff3c4"/>
-      </svg>
-      <span class="online"></span>
-    </div>
+    <button class="round" id="backBtn" aria-label="Start a new chat" title="New chat">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="ava sm"><svg><use href="#face"/></svg><span class="on"></span></div>
     <div class="who">
-      <h1>The Greatest</h1>
-      <p class="status"><span class="dot"></span><span id="statusText">Online · accepting admiration</span></p>
+      <div class="name">The Greatest <svg class="badge"><use href="#badge"/></svg></div>
+      <div class="sub" id="statusText">Active now</div>
     </div>
-    <button class="icon-btn" id="clearBtn" title="New chat" aria-label="Start a new chat">
-      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="round" data-fun="call" aria-label="Call">
+      <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="round" data-fun="video" aria-label="Video call">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
   </header>
 
-  <div class="notice" role="note">
-    <strong>Fictional character.</strong> Not a real person or player. Replies are prewritten for fun. He speaks English and Arabic.
-  </div>
-
-  <section class="chat" id="chat" aria-live="polite" aria-label="Conversation"></section>
+  <section class="scroll" id="scroll">
+    <div class="intro">
+      <div class="ava lg"><svg><use href="#face"/></svg><span class="on"></span></div>
+      <h1>The Greatest <svg class="badge"><use href="#badge"/></svg></h1>
+      <p class="meta">the.greatest · Joined the day football improved</p>
+      <p class="meta">∞ admirers · 0 bad games</p>
+      <p class="meta dim">Fictional character · Not a real person</p>
+      <button class="link" data-fun="about">About this chat</button>
+      <div class="actions">
+        <button data-fun="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Profile</span></button>
+        <button data-fun="trophies"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trophies</span></button>
+        <button data-fun="block"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.8"/></svg><span>Block</span></button>
+      </div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite" aria-label="Conversation"></div>
+  </section>
 
   <div class="chips" id="chips" aria-label="Suggested questions"></div>
 
   <form class="composer" id="form" autocomplete="off">
-    <input id="input" type="text" maxlength="300" placeholder="Ask the greatest anything…" aria-label="Your message" dir="auto">
-    <button type="submit" id="send" aria-label="Send" disabled>
-      <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg>
+    <button type="button" class="cam" data-fun="camera" aria-label="Camera">
+      <svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="#fff"/><circle cx="12" cy="12.5" r="3.4" fill="#5b4bff"/><circle cx="12" cy="12.5" r="1.8" fill="#fff"/></svg>
     </button>
+    <input id="input" type="text" maxlength="300" placeholder="Message..." aria-label="Your message" dir="auto">
+    <div class="tools" id="tools">
+      <button type="button" data-fun="mic" aria-label="Voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <button type="button" data-fun="photo" aria-label="Photo"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 17l5-5 4 4 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/></svg></button>
+      <button type="button" data-fun="sticker" aria-label="Sticker"><svg viewBox="0 0 24 24"><path d="M20.5 13.5V7a3.5 3.5 0 0 0-3.5-3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h6.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.5 20.5v-3.5a3.5 3.5 0 0 1 3.5-3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="14.5" cy="10" r="1.2" fill="currentColor"/></svg></button>
+      <button type="button" data-fun="plus" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+    </div>
+    <button type="submit" class="send" id="send" hidden>Send</button>
   </form>
-  <p class="foot">Entertainment only · No messages are stored or sent anywhere.</p>
+  <p class="foot">Fictional character for entertainment · No messages are stored or sent anywhere.</p>
 </main>
 
 <script src="engine.js"></script>

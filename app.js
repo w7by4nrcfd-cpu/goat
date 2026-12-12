@@ -1,16 +1,17 @@
 (function () {
   'use strict';
   var chat = document.getElementById('chat');
+  var scroller = document.getElementById('scroll');
   var form = document.getElementById('form');
   var input = document.getElementById('input');
   var send = document.getElementById('send');
+  var tools = document.getElementById('tools');
   var chipsEl = document.getElementById('chips');
   var statusText = document.getElementById('statusText');
   var engine = null, busy = false, uiLang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
-  var STORE = 'tg_chat_v1';
+  var STORE = 'tg_chat_v2';
   var history = [];
-
-  var MINI = '<svg viewBox="0 0 96 96"><path d="M14 74 L22 30 L38 50 L48 22 L58 50 L74 30 L82 74 Z" fill="#f5c451"/></svg>';
+  var lastWho = null;
 
   var WELCOME = {
     en: "Welcome. You're now talking to the greatest footballer who ever lived. Ask me anything, quickly, my mirror is waiting.",
@@ -24,43 +25,83 @@
       'اطقطق علي', 'قول قصيده', 'وش تاكل؟', 'عندك حيوان؟', 'ضيعت ضربة جزاء؟', 'تواضع شوي', 'قيمني من عشره',
       'وش تخاف منه؟', 'وش حلمك؟', 'قول لي سر']
   };
-  var STATUS = {
-    en: ['Online · accepting admiration', 'Online · polishing trophies', 'Online · admiring himself', 'Online · too good to be offline'],
-    ar: ['متصل · يستقبل الاعجاب', 'متصل · يلمّع الكؤوس', 'متصل · معجب بنفسه', 'متصل · اعظم من انه يطفي']
+  var STATUS = { en: 'Active now', ar: 'متصل الحين' };
+
+  // Playful answers for the decorative buttons (call, video, camera...)
+  var FUN = {
+    call: { en: ["Calling the greatest? My agent screens calls from fans. Type instead, it's an honour already.",
+                 "The greatest doesn't do phone calls. My voice is reserved for victory speeches."],
+            ar: ['تتصل على الاعظم؟ مدير اعمالي يفلتر مكالمات المعجبين. اكتب احسن، وهذا شرف لك.',
+                 'الاعظم ما يرد على اتصالات. صوتي محجوز لخطابات الفوز.'] },
+    video: { en: ['Video call? Your screen is too small for this much greatness.',
+                  "A video call with me needs a stadium-sized screen. Let's keep it to text."],
+             ar: ['مكالمة فيديو؟ شاشتك صغيره على هالكميه من العظمه.',
+                  'مكالمة فيديو معي تحتاج شاشة بحجم ملعب. خلنا على الكتابه.'] },
+    camera: { en: ['No cameras, please. Photographers already took a thousand photos of me today.',
+                   'You want to send me a photo? I only look at photos of myself.'],
+              ar: ['بدون كاميرات لو سمحت، المصورين صوروني الف صوره اليوم.',
+                   'تبي ترسل لي صوره؟ انا ما اطالع الا صوري.'] },
+    mic: { en: ['Voice notes? My ears only listen to the crowd chanting for me.',
+                "Save your voice. Type it, and I'll pretend it's worthy of me."],
+           ar: ['فويس؟ اذاني ما تسمع الا الجمهور يهتف لي.', 'وفر صوتك، اكتب وانا بتظاهر انه يستاهلني.'] },
+    photo: { en: ["If it isn't a photo of me, I'm not interested.", 'My gallery is 100% me. Perfect collection.'],
+             ar: ['اذا ما هي صوره لي، ما تهمني.', 'معرض صوري كله انا، مجموعه كامله.'] },
+    sticker: { en: ['The only sticker I accept is a golden crown.', "Stickers? I'm the poster every kid puts on their wall."],
+               ar: ['الملصق الوحيد اللي اقبله تاج ذهبي.', 'ملصقات؟ انا البوستر اللي كل طفل يعلقه بغرفته.'] },
+    plus: { en: ['More? There is nothing more than me.', 'You want extra options? I am the extra option.'],
+            ar: ['تبي اكثر؟ ما فيه شي اكثر مني.', 'تبي خيارات زياده؟ انا الخيار الزياده.'] },
+    profile: { en: ["My profile: the best player in history. That's the whole biography, nothing else fits.",
+                    'Profile summary: undefeated at being amazing. Every stat is perfect, obviously.'],
+               ar: ['ملفي: افضل لاعب في التاريخ. هذي السيره كامله، ما تحتاج زياده.',
+                    'ملخص الملف: ما انهزمت في الروعه ولا مره. والاحصائيات كلها كامله.'] },
+    trophies: { en: ['Six golden orbits, countless titles, and a trophy room with its own trophy room.',
+                     'My trophies need their own postcode. Next question.'],
+                ar: ['ست جوائز ذهبيه، بطولات ما تنعد، وغرفة كؤوس لها غرفة كؤوس.', 'كؤوسي تحتاج عنوان بريدي خاص فيها. السؤال اللي بعده.'] },
+    block: { en: ["Block me? You can't block greatness. It finds a way.", 'Nice try. Nobody has ever stopped me, not even the best defenders.'],
+             ar: ['تبلكني؟ العظمه ما تنبلك، تلقى طريقها.', 'محاوله حلوه، حتى اقوى المدافعين ما قدروا يوقفوني.'] },
+    about: { en: ['This is a fictional character made for fun. Not a real person or player. But the arrogance is 100% real.'],
+             ar: ['هذي شخصيه خياليه للتسليه، مو شخص حقيقي ولا لاعب حقيقي. بس التكبر حقيقي ميه بالميه.'] }
   };
 
   function isAr(s) { return /[؀-ۿ]/.test(s); }
-  function clock() {
-    var d = new Date();
-    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-  }
-  function save() {
-    try { localStorage.setItem(STORE, JSON.stringify(history.slice(-60))); } catch (e) {}
-  }
-  function scroll() { chat.scrollTop = chat.scrollHeight; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(history.slice(-60))); } catch (e) {} }
+  function scroll() { scroller.scrollTop = scroller.scrollHeight; }
+  function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
 
-  function addMsg(who, text, time, noSave) {
+  function stamp() {
+    var d = new Date();
+    var s = document.createElement('div');
+    s.className = 'stamp';
+    s.textContent = (uiLang === 'ar' ? 'اليوم ' : 'Today ') + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    chat.appendChild(s);
+  }
+
+  function addMsg(who, text, noSave) {
     var row = document.createElement('div');
-    row.className = 'msg ' + who;
+    row.className = 'msg ' + who + (lastWho && lastWho !== who ? ' gap' : '');
     if (who === 'bot') {
-      var m = document.createElement('div'); m.className = 'mini'; m.innerHTML = MINI; row.appendChild(m);
+      var a = document.createElement('div');
+      a.className = 'ava xs';
+      a.innerHTML = '<svg><use href="#face"/></svg>';
+      row.appendChild(a);
     }
     var b = document.createElement('div');
     b.className = 'bubble';
     b.dir = isAr(text) ? 'rtl' : 'ltr';
     b.textContent = text;
     row.appendChild(b);
-    var t = document.createElement('span'); t.className = 'time'; t.textContent = time || clock(); row.appendChild(t);
     chat.appendChild(row);
-    if (!noSave) { history.push([who, text, t.textContent]); save(); }
+    lastWho = who;
+    if (!noSave) { history.push([who, text]); save(); }
     scroll();
   }
 
   function typing(on) {
     var el = document.getElementById('typing');
     if (on && !el) {
-      el = document.createElement('div'); el.id = 'typing'; el.className = 'msg bot typing';
-      el.innerHTML = '<div class="mini">' + MINI + '</div><div class="bubble"><i></i><i></i><i></i></div>';
+      el = document.createElement('div'); el.id = 'typing';
+      el.className = 'msg bot typing' + (lastWho === 'me' ? ' gap' : '');
+      el.innerHTML = '<div class="ava xs"><svg><use href="#face"/></svg></div><div class="bubble"><i></i><i></i><i></i></div>';
       chat.appendChild(el); scroll();
     } else if (!on && el) el.remove();
   }
@@ -75,52 +116,69 @@
       chipsEl.appendChild(c);
     });
   }
-  function setStatus(lang) {
-    var l = STATUS[lang]; statusText.textContent = l[Math.floor(Math.random() * l.length)];
+  function setStatus(lang) { statusText.textContent = STATUS[lang]; }
+
+  function botSay(text, lang) {
+    busy = true;
+    typing(true);
+    var delay = Math.min(1900, 550 + text.length * 14) + Math.random() * 350;
+    setTimeout(function () {
+      typing(false);
+      addMsg('bot', text);
+      if (lang) uiLang = lang;
+      renderChips(uiLang); setStatus(uiLang);
+      busy = false;
+    }, delay);
   }
 
   function ask(text) {
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (!text || busy) return;
     if (!engine) { setTimeout(function () { ask(text); }, 400); return; }
-    busy = true; send.disabled = true;
     addMsg('me', text);
-    input.value = '';
+    input.value = ''; syncComposer();
     var r = engine.reply(text);
-    typing(true);
-    var delay = Math.min(1900, 550 + r.text.length * 14) + Math.random() * 350;
-    setTimeout(function () {
-      typing(false);
-      addMsg('bot', r.text);
-      uiLang = r.lang;
-      renderChips(uiLang); setStatus(uiLang);
-      busy = false; send.disabled = !input.value.trim();
-      input.focus({ preventScroll: true });
-    }, delay);
+    botSay(r.text, r.lang);
+  }
+
+  function syncComposer() {
+    var has = !!input.value.trim();
+    send.hidden = !has;
+    tools.hidden = has;
   }
 
   function start(fresh) {
     chat.innerHTML = '';
-    history = [];
+    history = []; lastWho = null;
     var old = null;
     if (!fresh) { try { old = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {} }
     if (old && old.length) {
-      history = old;
-      old.forEach(function (m) { addMsg(m[0], m[1], m[2], true); });
       var lastBot = old.filter(function (m) { return m[0] === 'bot'; }).pop();
       if (lastBot) uiLang = isAr(lastBot[1]) ? 'ar' : 'en';
+      stamp();
+      history = old;
+      old.forEach(function (m) { addMsg(m[0], m[1], true); });
     } else {
+      stamp();
       addMsg('bot', WELCOME[uiLang]);
     }
     renderChips(uiLang); setStatus(uiLang);
+    if (engine) engine.lastLang = uiLang;
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
-  input.addEventListener('input', function () { send.disabled = busy || !input.value.trim(); });
-  document.getElementById('clearBtn').addEventListener('click', function () {
+  input.addEventListener('input', syncComposer);
+  document.getElementById('backBtn').addEventListener('click', function () {
     try { localStorage.removeItem(STORE); } catch (e) {}
     if (engine) engine.used = {};
     start(true);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fun]'), function (el) {
+    el.addEventListener('click', function () {
+      if (busy) return;
+      var f = FUN[el.getAttribute('data-fun')];
+      if (f) botSay(pickOne(f[uiLang]), uiLang);
+    });
   });
 
   start(false);
@@ -128,6 +186,6 @@
     engine = new ReplyEngine.Engine(data);
     engine.lastLang = uiLang;
   }).catch(function () {
-    addMsg('bot', 'My connection to greatness dropped. Refresh the page, I am worth it.', null, true);
+    addMsg('bot', 'My connection to greatness dropped. Refresh the page, I am worth it.', true);
   });
 })();
