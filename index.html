@@ -43,6 +43,13 @@
 .seven{display:inline-grid;place-items:center;background:#159ffa;color:#07121f;font:900 italic .72em/1 Arial;width:1.4em;height:1.4em;clip-path:polygon(50% 0,61% 9%,75% 6%,81% 19%,94% 25%,91% 39%,100% 50%,91% 61%,94% 75%,81% 81%,75% 94%,61% 91%,50% 100%,39% 91%,25% 94%,19% 81%,6% 75%,9% 61%,0 50%,9% 39%,6% 25%,19% 19%,25% 6%,39% 9%)}
 #aiMode{font-size:0;width:36px;height:36px;padding:0;flex:none}
 #aiMode:after{content:"✦";font-size:20px}
+</style><style>
+.top .support{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:44px;padding:0 10px;border-radius:18px;background:#2e192b;color:#ffd9ec;text-decoration:none;font:500 11px/1.2 system-ui;border:1px solid #623450}
+.support span:first-child{font-size:18px;color:#ff79ad}
+.support strong{font-size:12px;color:white}
+.top .support:hover,.top .support:focus-visible{background:#562344}
+@media(max-width:390px){.top{gap:6px;padding-inline:8px}.top .name{font-size:clamp(12px,3.7vw,14px)}.top .support{padding:0 6px}}
+@media(max-width:350px){.support span:first-child{display:none}.top .ava.sm{display:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -71,7 +78,7 @@
       <div class="name"><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo<span class="seven" aria-hidden="true">7</span></a></div>
       <div class="sub">cristiano · Parody</div><span hidden id="statusText"></span>
     </div>
-    <button id="aiMode" type="button" aria-pressed="false" aria-label="AI replies via Puter" title="AI replies via Puter">AI off</button><button class="round" data-fun="call" aria-label="Call">
+    <button hidden style="display:none" id="aiMode"></button><a class="support" href="https://creators.sa/ar/byyaan" target="_blank" rel="noopener noreferrer" aria-label="Support the site creator byyaan on Creators"><span aria-hidden="true">♥</span><span>Support<br><strong>byyaan</strong></span></a><button class="round" data-fun="call" aria-label="Call">
       <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
     <button class="round" data-fun="video" aria-label="Video call">
