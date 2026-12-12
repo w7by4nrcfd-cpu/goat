@@ -13,7 +13,7 @@
   var WELCOME={ar:'عندك دقيقة مع كريستيانو. تبي تعرف كيف سجلت المقصية، ولا جاي تحاول تقنعني إن ميسي أفضل؟ 😏',en:'You’ve got a minute with Cristiano. Are we talking about my bicycle kick, or are you here to try to convince me Messi is better? 😏'};
   var CHIPS={ar:['ميسي أفضل منك','كم هدف سجلت مع مدريد؟','كم كرة ذهبية عندك؟','ليش أنت مغرور؟','احك لي عن المقصية','كيف كانت بدايتك؟','كم عمرك؟','لو صرت بطاطس؟','اختبرني','كيف أتدرب؟','وش سويت مع النصر؟','كم دوري أبطال عندك؟'],en:['Messi is better','Goals for Madrid?','How many Ballons d’Or?','Why so arrogant?','That bicycle kick','Your first club?','How old are you?','What if you were a cat?','Quiz me','Training advice?','Your Al Nassr record?','Champions League titles?']};
   var STATUS={ar:'cristiano',en:'cristiano'},FUN={about:{ar:['محاكاة ساخرة لكريستيانو وليست محادثة مع اللاعب. الردود المحلية بالعربية والإنجليزية. زر AI يفعّل الأسئلة المفتوحة عبر Puter وقد يخطئ.'],en:['A playful Ronaldo simulation, not the real player. Local replies support Arabic and English. AI enables open questions via Puter and can make mistakes.']}};
-  for(const k of ['call','video','mic','plus','sticker','camera','photo'])FUN[k]={ar:['كتابة بس حاليًا. خلّنا نشوف إذا سؤالك يستحق وقتي.'],en:['Text only for now. Let’s see if your question is worth my time.']};
+  for(const k of ['call','video','mic','plus','camera','photo'])FUN[k]={ar:['كتابة وملصقات حاليًا. خلّنا نشوف إذا سؤالك يستحق وقتي.'],en:['Text and stickers for now. Let’s see if your question is worth my time.']};
   const toggle=document.getElementById('aiMode');
   let enabled=false,epoch=0,context=[];
   function mode(v){enabled=v;toggle.textContent=v?'AI on':'AI off';toggle.setAttribute('aria-pressed',String(v));context=[]}
@@ -42,6 +42,27 @@
     chat.appendChild(s);
   }
 
+  const pack=window.crStickers, picker=document.getElementById('picker'), trigger=document.querySelector('[data-fun="sticker"]'), grid=document.getElementById('memeGrid');
+  const langChoice=document.getElementById('stickerLang')
+  function picture(i){
+    const im=new Image();im.alt=pack[i][0];im.src='meme-'+(9624+i)+'.jpg';return im
+  }
+  trigger.onclick=()=>{if(!busy)picker.showModal()}
+  picker.onclick=e=>{if(e.target===picker)picker.close()}
+  document.getElementById('closePack').onclick=()=>picker.close()
+  pack.forEach(([label],i)=>{
+    const key=document.createElement('button');key.type='button';key.setAttribute('aria-label','Send '+label);key.append(picture(i));grid.append(key);
+    key.onclick=()=>{
+      if(busy)return;
+      picker.close();
+      const lang=langChoice.value||uiLang;
+      const options=lang==='ar'?pack[i].slice(1,11):pack[i].slice(11)
+      let available=options.filter(t=>!history.some(([w,v])=>w==='bot'&&v===t))
+      if(!available.length)available=options.filter(t=>t!==history.at(-1)?.[1])
+      addMsg('sticker',i);
+      botSay(pickOne(available),lang)
+    }
+  })
   function addMsg(who, text, noSave) {
     var row = document.createElement('div');
     row.className = 'msg ' + who + (lastWho && lastWho !== who ? ' gap' : '');
@@ -55,6 +76,10 @@
     b.className = 'bubble';
     b.dir = isAr(text) ? 'rtl' : 'ltr';
     b.textContent = text;
+    if(who==='sticker'){
+      if(!Number.isInteger(text)||!pack[text])return;
+      row.className='msg me gap sentMeme';b=picture(text)
+    }
     row.appendChild(b);
     chat.appendChild(row);
     lastWho = who;
