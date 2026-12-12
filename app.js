@@ -11,7 +11,7 @@
   var engine = null, busy = false, uiLang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
   var STORE='cr7_conversation_v3', history=[], lastWho=null;
   var WELCOME={ar:'عندك دقيقة مع كريستيانو. تبي تعرف كيف سجلت المقصية، ولا جاي تحاول تقنعني إن ميسي أفضل؟ 😏',en:'You’ve got a minute with Cristiano. Are we talking about my bicycle kick, or are you here to try to convince me Messi is better? 😏'};
-  var CHIPS={ar:['ميسي أفضل منك','كم هدف سجلت مع مدريد؟','كم كرة ذهبية عندك؟','ليش أنت مغرور؟','احك لي عن المقصية','كيف كانت بدايتك؟','كم عمرك؟','كيف أتدرب؟','وش سويت مع النصر؟','كم دوري أبطال عندك؟'],en:['Messi is better','Goals for Madrid?','How many Ballons d’Or?','Why so arrogant?','That bicycle kick','Your first club?','How old are you?','Training advice?','Your Al Nassr record?','Champions League titles?']};
+  var CHIPS={ar:['ميسي أفضل منك','كم هدف سجلت مع مدريد؟','كم كرة ذهبية عندك؟','ليش أنت مغرور؟','احك لي عن المقصية','كيف كانت بدايتك؟','كم عمرك؟','لو صرت بطاطس؟','اختبرني','كيف أتدرب؟','وش سويت مع النصر؟','كم دوري أبطال عندك؟'],en:['Messi is better','Goals for Madrid?','How many Ballons d’Or?','Why so arrogant?','That bicycle kick','Your first club?','How old are you?','What if you were a cat?','Quiz me','Training advice?','Your Al Nassr record?','Champions League titles?']};
   var STATUS={ar:'cristiano',en:'cristiano'},FUN={about:{ar:['محاكاة ساخرة لكريستيانو وليست محادثة مع اللاعب. الردود المحلية بالعربية والإنجليزية. زر AI يفعّل الأسئلة المفتوحة عبر Puter وقد يخطئ.'],en:['A playful Ronaldo simulation, not the real player. Local replies support Arabic and English. AI enables open questions via Puter and can make mistakes.']}};
   for(const k of ['call','video','mic','plus','sticker','camera','photo'])FUN[k]={ar:['كتابة بس حاليًا. خلّنا نشوف إذا سؤالك يستحق وقتي.'],en:['Text only for now. Let’s see if your question is worth my time.']};
   const toggle=document.getElementById('aiMode');
@@ -87,7 +87,7 @@
   function botSay(text, lang) {
     busy = true;
     typing(true);
-    var delay = Math.min(1900, 550 + text.length * 14) + Math.random() * 350;
+    var delay = Math.min(1200, 350 + text.length * 8) + Math.random() * 350;
     const turn=epoch;setTimeout(function () {if(turn!==epoch)return;
       typing(false);
       addMsg('bot', text);
@@ -125,7 +125,7 @@
   }
 
   function start(fresh) {
-    epoch++;busy=false;context=[];engine.used={};
+    epoch++;busy=false;context=[];engine=new ReplyEngine.Engine();
     chat.innerHTML = '';
     history = []; lastWho = null;
     var old = null;
@@ -134,7 +134,7 @@
       var lastBot = old.filter(function (m) { return m[0] === 'bot'; }).pop();
       if (lastBot) uiLang = isAr(lastBot[1]) ? 'ar' : 'en';
       stamp();
-      history = old;
+      history = old; engine.restore(old);
       old.forEach(function (m) { addMsg(m[0], m[1], true); });
     } else {
       stamp();
@@ -148,7 +148,7 @@
   input.addEventListener('input', syncComposer);
   document.getElementById('backBtn').addEventListener('click', function () {
     try { localStorage.removeItem(STORE); } catch (e) {}
-    if (engine) engine.used = {};
+    input.value=''; syncComposer();
     start(true);
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-fun]'), function (el) {
