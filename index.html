@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Greatest · Chat with a fictional football legend</title>
+<meta name="description" content="Chat with The Greatest, a fictional, hilariously arrogant football star. He answers in English and Arabic. Entertainment only, not a real person.">
+<meta name="theme-color" content="#0b0f1a">
+<meta property="og:title" content="The Greatest · Chat with a fictional football legend">
+<meta property="og:description" content="Ask him anything. He will tell you he's the best. Fictional character, entertainment only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Cpath d='M12 44 L16 20 L26 32 L32 16 L38 32 L48 20 L52 44 Z' fill='%23f5c451'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="top">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 96 96">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d39b1f"/>
+          </linearGradient>
+        </defs>
+        <circle cx="48" cy="56" r="30" fill="#141a2b" stroke="url(#g1)" stroke-width="3"/>
+        <path d="M48 36 l9 6.5 -3.4 10.6 h-11.2 l-3.4 -10.6z" fill="url(#g1)"/>
+        <path d="M30 62 l8 -4 M66 62 l-8 -4 M40 78 l3 -8 M56 78 l-3 -8 M38 44 l-10 -2 M58 44 l10 -2" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 26 L28 8 L38 18 L48 4 L58 18 L68 8 L72 26 Z" fill="url(#g1)"/>
+        <circle cx="28" cy="8" r="3" fill="#fff3c4"/><circle cx="48" cy="4" r="3" fill="#fff3c4"/><circle cx="68" cy="8" r="3" fill="#fff3c4"/>
+      </svg>
+      <span class="online"></span>
+    </div>
+    <div class="who">
+      <h1>The Greatest</h1>
+      <p class="status"><span class="dot"></span><span id="statusText">Online · accepting admiration</span></p>
+    </div>
+    <button class="icon-btn" id="clearBtn" title="New chat" aria-label="Start a new chat">
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div class="notice" role="note">
+    <strong>Fictional character.</strong> Not a real person or player. Replies are prewritten for fun. He speaks English and Arabic.
+  </div>
+
+  <section class="chat" id="chat" aria-live="polite" aria-label="Conversation"></section>
+
+  <div class="chips" id="chips" aria-label="Suggested questions"></div>
+
+  <form class="composer" id="form" autocomplete="off">
+    <input id="input" type="text" maxlength="300" placeholder="Ask the greatest anything…" aria-label="Your message" dir="auto">
+    <button type="submit" id="send" aria-label="Send" disabled>
+      <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg>
+    </button>
+  </form>
+  <p class="foot">Entertainment only · No messages are stored or sent anywhere.</p>
+</main>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
