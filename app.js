@@ -43,7 +43,6 @@
   }
 
   const pack=window.crStickers, picker=document.getElementById('picker'), trigger=document.querySelector('[data-fun="sticker"]'), grid=document.getElementById('memeGrid');
-  const langChoice=document.getElementById('stickerLang')
   function picture(i){
     const im=new Image();im.alt=pack[i][0];im.src='meme-'+(9624+i)+'.jpg';return im
   }
@@ -55,12 +54,8 @@
     key.onclick=()=>{
       if(busy)return;
       picker.close();
-      const lang=langChoice.value||uiLang;
-      const options=lang==='ar'?pack[i].slice(1,11):pack[i].slice(11)
-      let available=options.filter(t=>!history.some(([w,v])=>w==='bot'&&v===t))
-      if(!available.length)available=options.filter(t=>t!==history.at(-1)?.[1])
       addMsg('sticker',i);
-      botSay(pickOne(available),lang)
+      botSay(pack[i][1],uiLang)
     }
   })
   function addMsg(who, text, noSave) {

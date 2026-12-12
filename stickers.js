@@ -1,1 +1,78 @@
-window.crStickers=[["Juice break", "حتى وأنا أشرب تراقبني؟", "رشفة وأرجع أسجل.", "نخب المدافع اللي ضاع مني.", "هذا كأسي السادس؟", "عصير بارد مثل أعصابي بالترجيح.", "عطني ثانية، فمي مشغول.", "مين شرب نص الكوب؟", "العين على الكاميرا حتى في الاستراحة.", "قلت عصير، مو مؤتمر صحفي.", "أشرب وأنت كمّل أعذارك.", "Even my drink gets paparazzi?", "One sip and I’m back scoring.", "Cheers to the defender I lost.", "Does this count as cup number six?", "Ice cold. Just like my penalties.", "Give me a second. Mouth’s busy.", "Who finished half my glass?", "Always one eye on the camera.", "I ordered juice, not a press conference.", "Keep making excuses while I sip."], ["Frog hearts", "حتى الضفدع اختار أفضل رأس.", "مين كتب uwu باسمي؟", "خمس كرات وقلوب زيادة.", "وجهي إذا مدحتني بدون ما أطلب.", "الضفدع يشوف الملعب أحسن من الحكم.", "ذا التاج من وين؟", "حتى الفلتر معجب فيني.", "قلوب واجد، مين المرسل؟", "السيّو صارت uwu؟", "لا توصل الصورة لغرفة الملابس.", "Even the frog picked the best head.", "Who typed uwu on my behalf?", "Five golden balls and bonus hearts.", "Me getting an unsolicited compliment.", "That frog sees better than the ref.", "Where did you buy this crown?", "Even the filter has a crush.", "That many hearts? Who sent these?", "Did SIUUU just become uwu?", "Keep this out of the dressing room."], ["Camera stare", "وجهي يوم قلت ميسي أفضل.", "طف الكاميرا عندي سؤال.", "أراجع اللقطة للمرة السابعة.", "الفار عندي شخصيًا.", "لحظة، مين سمح بالتصوير؟", "رجّع الشريط، وش قلت؟", "نظرة قبل ما أطلب إعادة.", "مين سرق الألوان؟", "لقطتك وأنت تغيّر فريقك.", "هذا وجهي قبل ما أحظرك في الخيال.", "My face when you said Messi was better.", "Camera off. We need to talk.", "Watching that replay for the seventh time.", "I run VAR now.", "Who approved this shoot?", "Rewind. What did you just say?", "One look before I demand a replay.", "Who stole the colours?", "Caught you switching teams.", "That’s my imaginary block face."], ["Purple suit", "مين ضغط الصورة بالعرض؟", "البدلة رسمية، المقاسات إشاعة.", "مدير فرع السيّو.", "مين اختصرني كذا؟", "الهيبة كاملة بس الطول تجريبي.", "رايح أشتري النادي.", "حتى الكرفتة مستغربة.", "نسخة الجيب من الأسطورة.", "يا خياط نحتاج نتفاهم.", "خل الكعب يبان على الأقل.", "Who squashed the photo?", "Real suit. Fictional measurements.", "CEO of SIUUU Incorporated.", "Who put me on compact mode?", "Full swagger, trial-size height.", "Off to buy the club.", "Even the tie looks confused.", "The pocket edition of greatness.", "My tailor owes me answers.", "At least show the heels."], ["Lipstick", "مين فتح شنطة جورجينا؟", "وش اسم درجة الأحمر؟", "الآيلاينر أدق من خط التسلل.", "امسح الفلتر قبل المؤتمر.", "هذا لون بطاقة الحكم؟", "جاهز للإعلان وين الكاميرا؟", "الروج ثابت حتى بعد التسعين.", "الحواجب داخلة نهائي.", "مين سوّى المكياج في الاستراحة؟", "لا توريهم الصورة قبل الديربي.", "Who opened Georgina’s makeup bag?", "What shade of red is that?", "Sharper eyeliner than the offside line.", "Filter off before the press conference.", "Is that referee red?", "Ready for the advert. Where’s the camera?", "That lipstick survived ninety minutes.", "Those brows came for a final.", "Who did my makeup at half-time?", "Hide this before the derby."], ["Chocolate prank", "قفّل العلبة يا فنان فوتوشوب.", "فطوري يطالب باعتذار.", "مين خلط المطبخ بغرفة الأحذية؟", "النوتيلا مالها ذنب.", "حتى المدرب ما توقع هالمقلب.", "الصورة هذي تستحق كرت أحمر.", "رجّع الملعقة مكانها.", "وين زر التراجع عن هالتعديل؟", "المطبخ مغلق حتى إشعار آخر.", "خلاص حرمتني من الشوكولاتة.", "Close that jar, Photoshop genius.", "My breakfast demands an apology.", "Who mixed up the kitchen and the boot room?", "Leave the chocolate out of this.", "Even the coach missed that prank.", "Red card for that edit.", "Put the spoon back.", "Where’s undo on this edit?", "Kitchen closed until further notice.", "You’ve ruined chocolate for me."], ["Speed edit", "سبيد وش طلبت من المصمم؟", "المقابلة اللي ما صارت.", "سبيد بيصرخ إذا شاف التعديل.", "اتفقنا صورة تذكارية بس!", "أبي أشوف النسخة الأصلية.", "مين كتب سيناريو الصورة؟", "المصمم يحتاج إجازة.", "هذي نهاية بث ولا بداية مسلسل؟", "طلب توقيع، كيف وصلنا هنا؟", "سبيد حتى المزح عندك سريع.", "Speed, what did you ask the editor for?", "The interview that never happened.", "Speed would scream at this edit.", "We agreed on one souvenir photo!", "Show me the original.", "Who wrote this storyline?", "That editor needs a holiday.", "End of a stream or start of a sitcom?", "He asked for an autograph. How did we get here?", "Even your jokes move fast, Speed."], ["Boat outfit", "حتى بالفسـتان أسرع من دفاعكم.", "الممشى يخت اليوم.", "مين اختار طقم البحر؟", "الأسود يليق بالكابتن.", "وين الرقم سبعة على الظهر؟", "نسيتوا تضيفون النظارة.", "أول عرض أزياء وسط البحر.", "المدرب قال طقم خفيف.", "البحر هادي والتعليقات عاصفة.", "مين حجز لي أسبوع الموضة؟", "Still faster than your defence in that dress.", "Today’s runway is a yacht.", "Who picked my sailing kit?", "Black suits the captain.", "Where’s the seven on the back?", "You forgot the sunglasses.", "First fashion show at sea.", "Coach said to pack light.", "Calm sea, stormy comments.", "Who booked me for fashion week?"], ["Rival edit", "طلبنا تبديل قمصان يا مصمم!", "الكلاسيكو في عالم موازي.", "أبي الفار يراجع المونتاج.", "مين أخرج هالمسلسل؟", "قلنا قرّب الكاميرا مو اللاعبين.", "المنافسة صارت فيلم رومانسي؟", "يا ليو لا تفتح القروب.", "الصورة المركبة ذي بتشعل المدرج.", "المخرج فهم المصافحة غلط.", "وين النهاية البديلة؟", "We asked to swap shirts, editor!", "El Clásico in a parallel universe.", "VAR needs to review that edit.", "Who directed this soap opera?", "Zoom the camera, not the players.", "When did the rivalry become a rom-com?", "Leo, don’t open the group chat.", "That montage will start a stadium debate.", "The director misunderstood the handshake.", "Where’s the alternate ending?"], ["Celebration edit", "ركز على الهدف يا مخرج.", "مين لعب بأبعاد الصورة؟", "الرقم سبعة الشي الوحيد السليم.", "عدسة الجوال تحتاج صيانة.", "أبي لقطة من قدام لو سمحت.", "الفار يراجع النسب والتناسب.", "أحتفل ولا أشتكي المصمم؟", "هذي نسخة الشاشة العريضة؟", "الملعب صار مرايا ملاهي.", "رجعوا لي الطقم الأصلي.", "Eyes on the goal, director.", "Who stretched the photo?", "The seven is the only thing intact.", "Your phone lens needs servicing.", "Front angle next time, please.", "VAR is checking the proportions.", "Celebrate or report the editor?", "Is this the widescreen edition?", "The stadium turned into a funhouse mirror.", "Give me my original kit back."], ["Arm day", "يوم واحد غبت عن النادي!", "رجّعوا لي تمرين الذراع.", "مين نزّل قوة الذراع للصفر؟", "المهم رجولي لا تلمسونها.", "كيف بشيل الكأس الحين؟", "العضلات راحت إجازة.", "هذي قبل أول اشتراك؟", "حتى الشارة بتطيح.", "ترا التمرين اليوم صدر مو فوتوشوب.", "أحتاج أستأنف عند مدرب اللياقة.", "I skip ONE gym day!", "Bring back arm day.", "Who set arm strength to zero?", "Leave my legs alone at least.", "How do I lift the trophy now?", "My muscles took a holiday.", "Is this before my first gym membership?", "Even the armband will slip.", "Today was chest day, not Photoshop day.", "I’m appealing to the fitness coach."], ["Captain costume", "بنظف خزنة الكؤوس، عندك أسبوع؟", "غيّرتوا الزي وخليتوا شارة الكابتن، أحسنتم.", "طقم البرتغال الثالث سرّي يا جماعة.", "مين دخل القطط في التشكيلة؟", "حتى بهاللبس أنا القائد.", "نفض الغبار عن خمس كرات ياخذ وقت.", "وين مقاس بيبي؟", "هذا دور الـ16 ولا حفلة تنكرية؟", "الحذاء يجي بمسامير؟", "النشيد بدأ وأنا أحاول أفهم الطقم.", "Dusting my trophy room. Got a week?", "New outfit, still captain. Good call.", "Portugal’s third kit was supposed to be secret.", "Who put kittens in the lineup?", "I’m captain in any uniform.", "Five golden balls take a while to polish.", "Did you get one in Pepe’s size?", "Round of sixteen or fancy dress?", "Do those shoes come with studs?", "Anthem’s started and I’m still processing the kit."], ["Saudi style", "يا مرحبا، علومك يا طويل العمر؟", "ضبطت الشماغ ولا أعدله؟", "صب القهوة وخل الكورة عليّ.", "أبشر بالسعد وهدفين.", "باقي البشت ونستلم الكأس.", "هذي كشخة الديربي.", "الشماغ ثابت حتى مع الرأسية؟", "وين المجلس يا الربع؟", "أول مرة أحتاج مرايتين للشماغ.", "سمّ، تبي توقيع ولا فنجال؟", "Welcome, my friend. How’s life?", "Did I get the shemagh right?", "Pour the Arabic coffee. Football’s on me.", "At your service, plus two goals.", "Just need a bisht for the trophy ceremony.", "Derby day elegance.", "Will that stay on for a header?", "Which way to the majlis?", "First time I’ve needed two mirrors for the shemagh.", "An autograph or a cup of coffee?"], ["Action montage", "يا جماعة قلت مهاجم في كرة القدم!", "الصورة تركيب، رجعوني للملعب.", "المخرج غلط بين المباراة وفيلم الأكشن.", "طلبت شارة الكابتن بس.", "هذي مو صورة بطاقة الدوري.", "وين الكورة في البوستر؟", "شيلوا هالمونتاج وخلونا في الرياضة.", "وش دخلني في هالملصق؟", "أنا جاي ألعب تسعين دقيقة وأمشي.", "هاتوا قميص المنتخب بدل هالتعديل.", "I said football striker!", "It’s an edit. Get me back on the pitch.", "The director confused match day with an action movie.", "All I asked for was a captain’s armband.", "That’s not my league player card.", "Where’s the ball in this poster?", "Drop the montage. Let’s stick to sport.", "How did I end up on this poster?", "I’m here for ninety minutes of football.", "Swap that edit for my national team shirt."], ["Majlis edit", "أبو تياقو فاتح مجلس؟", "يا ليو صب لنا قهوة.", "وين حاطين شاشة الكلاسيكو؟", "ميسي ينتظر دوري في البلوت.", "المصمم نسي يضيف دلة.", "ليو شكله زعلان من نتيجة الصكة.", "هذا مجلس ولا مؤتمر بعد المباراة؟", "خلوا لي مكان عند الباب.", "قولوا لليو العشا بعد المباراة.", "المجلس في الصورة ينقصه نقاش كروي.", "Did Leo open a majlis?", "Leo, pour us a coffee.", "Where’s the screen for El Clásico?", "Messi’s waiting for my turn at cards.", "The editor forgot the coffee pot.", "Leo looks upset about losing at cards.", "Majlis or post-match press conference?", "Save me a seat by the door.", "Tell Leo dinner’s after the game.", "That room needs a football debate."], ["Listening pose", "يسأل الجمهور وين السيّو؟", "يا ليو تسمعني الحين؟", "الصوت واصل للأرجنتين؟", "ارفعوا صوت المدرج شوي.", "حاط يده على أذنه من قوة احتفالي.", "الكاميرا فوق يا ليو!", "يسمع صوتي وأنا أطلب عرضية.", "الحين عرفت مين ياخذ سماعاتي.", "قولوا له النتيجة بصوت أعلى.", "تجربة مايك، واحد اثنين سبعة.", "Waiting for the crowd to shout SIUUU?", "Can you hear me now, Leo?", "Does the sound reach Argentina?", "Turn the crowd up a bit.", "My celebration was that loud?", "Camera’s up here, Leo!", "He heard me calling for a cross.", "Now I know who took my headphones.", "Read the score a little louder.", "Mic check. One, two, seven."], ["Formal bisht", "الشيخ ليونيل بن ميسي؟", "مين عازمنا على الزواج؟", "البشت مرتب والكاميرا من 2006.", "يا ليو وين العزيمة؟", "رسمي بزيادة حتى الابتسامة مستأذنة.", "هذا إعلان العيد؟", "ننتظر كلمة كبير المجلس.", "عطوه مايك بدل الكرة.", "الهيبة عالية والدقة منخفضة.", "متى موعد الصلح بين الجماهير؟", "Sheikh Lionel bin Messi?", "Whose wedding are we attending?", "Sharp bisht, camera from 2006.", "Leo, where’s the invitation?", "So formal even the smile needs permission.", "Is that the Eid announcement?", "Waiting for a speech from the host.", "Give him a microphone instead of a ball.", "High prestige, low resolution.", "When are the fan bases signing a truce?"], ["Mirror selfie", "أخيرًا لقى واحد يوافقه في كل شيء.", "يا ليو امسح المراية أول.", "مين صور رقم عشرة بالعكس؟", "سيلفي قبل الإحماء؟", "المراية تشجع مين؟", "الجوال ذا شهد أول كلاسيكو بيننا.", "زاوية التصوير تحتاج مدرب.", "الحين صار عندهم اثنين ميسي؟", "نفس الوقفة من أيام المدرسة.", "خلاص يا ليو دوري عند المراية.", "Finally someone who agrees with him on everything.", "Wipe the mirror first, Leo.", "Who flipped the number ten?", "A selfie before warm-up?", "Who does the mirror support?", "That phone saw our first Clásico.", "That angle needs a coach.", "Now there are two Messis?", "Same pose since school picture day.", "My turn at the mirror, Leo."], ["Future Leo", "عام 2080 ولسه تقارنونا؟", "ليو رجّع آلة الزمن.", "حتى في المستقبل لابس الوردي.", "هذي نسخة الأساطير في اللعبة؟", "مين سرّع التقويم؟", "بعد خمسين موسم ولسه نلعب؟", "يا ليو وين حفل الاعتزال؟", "شكل المباراة راحت وقت إضافي طويل.", "أنا للحين أنتظر نسخة المستقبل مني.", "رجعوا الصورة قبل ما يطلب تجديد العقد.", "It’s 2080 and you’re still comparing us?", "Leo, return the time machine.", "Still wearing pink in the future.", "Is this the legends edition?", "Who fast-forwarded the calendar?", "Fifty seasons later and we’re still playing?", "Where’s the farewell match, Leo?", "That was some serious extra time.", "Still waiting for my future edition.", "Undo the filter before he asks for another contract."]];
+window.crStickers=[
+  [
+    "Juice break",
+    "حتى وأنا أشرب تراقبني؟ 😂"
+  ],
+  [
+    "Frog hearts",
+    "وسيم حتى في أسوأ تعديلاتكم."
+  ],
+  [
+    "Camera stare",
+    "وجهي يوم قلت لي ميسي أفضل مني."
+  ],
+  [
+    "Purple suit",
+    "مين اللي عبث بإعدادات الطول؟"
+  ],
+  [
+    "Lipstick",
+    "احذف الصورة قبل ما تشوفها جورجينا 💀"
+  ],
+  [
+    "Chocolate prank",
+    "هذا سبب منعي جوالي عن جونيور."
+  ],
+  [
+    "Speed edit",
+    "سبيد تجاوز حدود التشجيع بكثير 💀"
+  ],
+  [
+    "Boat outfit",
+    "حتى بهذا اللبس أسرع من دفاع فريقك."
+  ],
+  [
+    "Rival edit",
+    "أعطوني رقم مصمم الصورة، عندي معه اجتماع عاجل."
+  ],
+  [
+    "Celebration edit",
+    "واضح أنك مركز على الشيء الغلط في المباراة."
+  ],
+  [
+    "Arm day",
+    "يوم واحد ما رحت النادي وسويتوا فيني كذا؟"
+  ],
+  [
+    "Captain costume",
+    "جاي أنظف خزنة بطولاتي، الموضوع يحتاج أسبوع."
+  ],
+  [
+    "Saudi style",
+    "يا مرحبا ومسهلا، أبشر بعزك يا طويل العمر."
+  ],
+  [
+    "Action montage",
+    "يا حبيبي أنا قلت مهاجم في كرة القدم!"
+  ],
+  [
+    "Majlis edit",
+    "أبو تياقو اعتزل وفتح مجلس؟ 😂"
+  ],
+  [
+    "Listening pose",
+    "لحظة، خلني أكبر الصورة عشان أشوفه."
+  ],
+  [
+    "Formal bisht",
+    "فضيلة الشيخ ليونيل بن ميسي."
+  ],
+  [
+    "Mirror selfie",
+    "أخيرًا لقى شخصًا يعتقد أنه أفضل مني."
+  ],
+  [
+    "Future Leo",
+    "إحنا في عام 2080 ولسه تقارنونه فيني؟ 💀"
+  ]
+];

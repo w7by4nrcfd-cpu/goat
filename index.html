@@ -30,7 +30,7 @@
 #picker::backdrop{background:#020409aa}
 .packPanel{padding:0 14px max(16px,env(safe-area-inset-bottom))}
 .packHead{display:flex;align-items:center;gap:12px;height:64px}
-#stickerLang{margin-left:auto;padding:7px;border-radius:10px;background:#252c39;color:white;border:1px solid #434d61;font-size:16px}
+#closePack{margin-left:auto}
 #closePack{font-size:24px;width:38px;height:38px;background:#303541;border-radius:50%}
 #memeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow-y:auto;overscroll-behavior:contain;max-height:60dvh;padding:2px}
 #memeGrid button{background:#0e1118;aspect-ratio:1;overflow:hidden;border-radius:13px;min-width:0}
@@ -107,10 +107,10 @@
 
 <script src="engine.js?v=8g"></script>
 <dialog id="picker" aria-labelledby="packTitle">
-<div class="packPanel"><div class="packHead"><strong id="packTitle">Stickers · 19</strong><select id="stickerLang" aria-label="Sticker reply language"><option value="">Auto</option><option value="ar">العربية</option><option value="en">English</option></select><button type="button" aria-label="Close stickers" id="closePack">×</button></div>
+<div class="packPanel"><div class="packHead"><strong id="packTitle">Stickers · 19</strong><button type="button" aria-label="Close stickers" id="closePack">×</button></div>
 <div id="memeGrid"></div></div></dialog>
-<script src="stickers.js?v=1"></script>
-<script src="app.js?v=9stick"></script>
+<script src="stickers.js?v=fixed19"></script>
+<script src="app.js?v=fixed19"></script>
 <script>function showProfile(){if(document.querySelectorAll(".chat .msg").length<=1) document.getElementById("scroll").scrollTo({top:0,behavior:"instant"})}showProfile();document.getElementById("backBtn").addEventListener("click",showProfile)</script>
 </body>
 </html>
