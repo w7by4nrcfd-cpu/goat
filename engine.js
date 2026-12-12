@@ -16,7 +16,7 @@ const data=[
 ['البداية','سبورتنغ|سبورتينغ|سبورتنج|سبورتينج|بدايتك|بديت|بدات|اول نادي|sporting|first club|started','بدأت صغير في أندورينيا ثم ناسيونال في ماديرا. بعمر 12 رحت لشبونة، وأول فريق محترفين لعبت له كان سبورتينغ في 2002.','Andorinha, then Nacional in Madeira. I moved to Lisbon at 12 and made my senior debut for Sporting in 2002.'],
 ['منتخب','البرتغال|منتخب|اليورو|يورو|امم اوروبا|portugal|euro|nations league','مع البرتغال فزت بيورو 2016 ودوري الأمم 2019 و2025. يوم ترفع الكأس باسم بلدك، حتى أنا أسكت لحظة.','Euro 2016 and the Nations League in 2019 and 2025 with Portugal. Lifting a cup for your country can silence even me for a second.'],
 ['اسبانيا','اسبانيا|spain|2018 world cup','في مونديال 2018 سجلت هاتريك على إسبانيا. الثالث من ضربة حرة في الدقيقة 88، وانتهت 3–3. كنت تنتظر أحد غيري؟','A hat-trick against Spain at the 2018 World Cup. My 88th-minute free kick made it 3–3. Who else?'],
-['مونديال','كاس العالم|مونديال|world cup','سجلت في خمس نسخ متتالية من 2006 إلى 2022. أول هدف كان ضد إيران. خمس نسخ، مو خمس مباريات.','I scored in five straight World Cups from 2006 to 2022, starting against Iran. Five tournaments, not five games.'],
+['مونديال','كاس العالم|مونديال|world cup','سجلت في ست نسخ متتالية من 2006 إلى 2026. أول هدف كان ضد إيران. ست نسخ، مو ست مباريات.','I scored in six straight World Cups from 2006 to 2026, starting against Iran. Six tournaments, not six games.'],
 ['عمر','عمرك|عمره|age|how old','عمري AGE سنة. تحسب عمري ولا تحاول تلقى عذر للمدافعين؟','I’m AGE. Are you counting birthdays or looking for excuses for defenders?'],
 ['ميلاد','ولدت|انولدت|مولود|ميلاد|مواليد|من وين|وين نشات|born|birthday|where are you from|ماديرا','5 فبراير 1985 في فونشال، جزيرة ماديرا بالبرتغال. الجزيرة صغيرة، الطموح كان أكبر من أوروبا.','5 February 1985, Funchal, Madeira, Portugal. Small island. Ambition bigger than Europe.'],
 ['عائلة','امك|والدتك|ابوك|ابيك|والدك|والديك|parents|father|mother|dad|mum|mom','أمي ماريا دولوريس وأبوي جوزيه دينيس أفيرو. أقدر أتكبر على أي دفاع، بس قدام أمي أنا ولدها وبس.','My mother is Maria Dolores and my father was José Dinis Aveiro. I can stare down any defence. To Mum I’m still her boy.'],
@@ -288,6 +288,177 @@ const things=objects.map(o=>({o,keys:keys(o.join('|').replaceAll(',','|'))}))
 const has=(s,k)=>(' '+s+' ').includes(' '+k+' ')||(/^[ء-ي]/.test(k)&&['و','ب','ال','وال','بال','ل','لل'].some(p=>(' '+s+' ').includes(' '+p+k+' ')))
 const tails=[['وش رأيك أنت؟','What’s your verdict?'],['الحين سؤالي لك، مقتنع؟','Now tell me, convinced?'],['وش كنت تتوقع أقول؟','What answer were you expecting?'],['عندك اعتراض؟','Any objections?'],['خلّنا نشوف سؤالك الجاي.','Let’s hear your next question.']]
 const openers=[['بقولها لك باختصار.','Short answer.'],['تبي الصراحة؟','Honestly?'],['اسمع هذي.','Listen to this.'],['خلّني أوضحها.','Let me explain.']]
+// Track a bounded conversational subject. Replaying saved user turns also restores it.
+function near(a,b){
+ if(a===b)return true
+ if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false
+ let i=0;while(i<a.length&&a[i]===b[i])i++
+ if(a.length===b.length)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
+ return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)
+}
+const vocabulary='المونديال مونديال الاهداف البطولات اعتزلت اعتزالك المنتخب البرتغال مدريد يونايتد يوفنتوس الالف ميسي النصر المفضله تحتفل world football thousand retirement favorite portugal champions madrid juventus united'.split(' ')
+function cleanTalk(s){
+ return s.replace(/كاس ل?لعالم/g,'كاس العالم').replace(/نهايي/g,'نهائي').replace(/العا+لم/g,'العالم').replace(/([^0-9])\1{2,}/g,'$1').replace(/كاس\s*(?:ال)?عا*ل+م|كاس\s*العلم|كاس\s*العامل|المنديال|الموندييل|المودنيال|كاس\s*العاليم/g,'المونديال').replace(/كاس\s*علم/g,'المونديال').replace(/اكثرشي|اكثر شي[ءي]?/g,'اكثر شي').replace(/بتسوي|بتسوى|بتعمل|بتفعل|بتسوي|بتسوي/g,'تسوي').replace(/(\d) (\d{3})(?!\d)/g,'$1$2').replace(/شي تحبه|شي تحبها/g,'شي تحب').replace(/worldcup/g,'world cup').replace(/مسي\b/g,'ميسي').split(' ').map(w=>vocabulary.find(v=>near(w,v))||w).join(' ')
+}
+const sides=[
+ ['مدريد|ريال|madrid|bernabeu','ريال مدريد','Real Madrid','451','438','2009–2018','حسب سجل النادي الرسمي. فيه مصادر تحسبها 450 بسبب هدف سوسيداد المختلف عليه.','That’s the club’s count. Some lists give 450 because of a disputed goal against Sociedad.'],
+ ['يونايتد|مانشستر|مان يو|مانيو|united|manchester','مانشستر يونايتد','Manchester United','145','346','2003–2009 / 2021–2022','على فترتين. في الأولى أخذت أول كرة ذهبية في 2008.','Two spells. My first Ballon d’Or came in 2008.'],
+ ['يوفي|يوفنتوس|يوفينتوس|juve','يوفنتوس','Juventus','101','134','2018–2021','ثلاثة مواسم ودخلت نادي المئة.','Three seasons to break a hundred.'],
+ ['سبورتنغ|سبورتنج|سبورتينغ|سبورتينج|sporting','سبورتينغ','Sporting','5','31','2002–2003','هنا بدأت مع الفريق الأول قبل انتقالي لمانشستر.','My senior start, before Manchester.'],
+ ['منتخب|برتغال|دولي|portugal|international','البرتغال','Portugal','146','234','2003–2026','وفي مباراتي الدولية رقم 200 سجلت هدف الفوز ضد آيسلندا.','I scored the winner against Iceland on cap 200.']]
+function conversation(engine,s,l,next,raw){
+ const q=cleanTalk(s.replace(/كاس\s*العا+لم/g,'المونديال')), prev=engine.subject||'', last=engine.intent||''
+ const re=r=>r.test(q), short=q.split(' ').length<=5
+ const ar=!l, result=(subject,intent,...pairs)=>{
+   engine.subject=subject;engine.intent=intent
+   const pair=pairs[next('speech'+subject+intent+l)%pairs.length]
+   return {text:pair[l],lang:l?'en':'ar',known:false,scripted:true}
+ }
+ const reply=(a,b,...pairs)=>result(topic,act,[a,b],...pairs)
+ let topic='',act='main'
+ const why=q.split(" ").length<=3&&!/number|ميسي|مغرور|مدريد|اهداف|هدف|تتدرب|تسدد|بدايتك/.test(q)&&re(/^(طيب |و|بس |طب |ok |but )?(ليش|ليه|لماذا|وضح|كيف يعني|كيف كذا|وش تقصد|كيف|اشرح|فهمني|ما فهمت|مافهمت|ما فهمتك|كمل|بعد|زيد|وبعدين|وبعدها|why|how come|explain|tell me more|go on|how|then what)/)
+ const stat=re(/كم|عدد|اهداف|مسجل|سجلت|مبارا|حصيل|goal|score|how many|appearances|games|stats/)
+ const clubs=re(/للانديه|الانديه|club world cup/)
+ const cup=!clubs&&re(/مونديال|العالميه|world cup|كاس عالم|كاسworld|كاس العالم|كاسعالم|كاسلعالم|كاسلعلم|كاسالعالم|كاس علم|كاسالعلم|wc trophy/)
+ const messi=re(/ميسي|مسي |ليو |messi/)
+ const thousand=re(/1000|(^| )(و?ب?ال?ف|الالف|الف|للالف|بالالف|للاف|لالف|الفيه|الالفين|لل1000|ال1000|1k|thousand)( |$)/)&&!re(/الف مبروك|الف ريال|الف دولار|الف شكر/)
+ const fav=re(/افضل هدف|احلي هدف|اجمل هدف|best goal|greatest goal|تحب|احب شي|تعشق|المفضل|مفضل|يفرحك|يسعدك|يعجبك|تحبه|اقرب لقلبك|تفضل|favo[u]?rite|love most|makes you happy/)
+ const side=sides.findIndex(x=>new RegExp(x[0]).test(q))
+ const sideTopic=side<0?'':'team'+side
+ const follow=(short||why)&&!fav&&!re(/ولدت|مولود|ميلاد|مواليد|عمرك|افضل|احسن|تاريخ|ذكرى|number|best|born|birthday|نصر|رقم 7|رقم سبعه|اصحاب|زوجتك|اخوانك|ابوك|والد|ذهبيه|بلنتي|تعرف|دوري ابطال|دوري الابطال|تدرب|مقصيه|كاس العالم للانديه|اختبرني|حقيقي/)
+ const national=re(/مع المنتخب|دوليا|دولي|لمنتخب|بالمنتخب|national team|international/)
+ if(re(/(^| )(بوت|روبوت انت|انت حقيقي|اسمك|عمرك|سنك|طولك|are you real|how old|your name|your height)( |$)/)&&!cup&&!thousand)return null
+ if(re(/^(اختبرني|تحداني|quiz|كرر|شكرا|شكراً|هلا|هاي|hi|hello|thanks|bye|باي|مزاجك|سلام|اعطني لغز)$/))return null
+ if(prev==='cup'&&re(/^(طيب |و)?(كم بطوله|كم مره فزت|كم معك|كم كاس|كم مره حققتها|كم مره حققته)$/)){topic='cup';return reply('ولا مرة مع المنتخب. لا تخليني أقولها مرتين، أدري إنك مبتسم.','Zero with Portugal. Don’t make me say it twice, I can see that smile.')}
+ if(!cup&&re(/كم باقي|كم بقا|كم ناقص|كم متبقي|how many left/) && !re(/مباراه|دوري|يوم|نهايه/)&&!thousand){topic='thousand';act='gap';return reply('تقصد للألف؟ عطِني آخر عدد أهداف عندك وأحسب لك الباقي، ما عندي تحديث مباشر.','To 1,000? Give me your latest goal count and I’ll calculate the gap. No live counter here.')}
+ if(re(/وش بتسوي لو وصلت|اذا وصلت|لو وصلت|what if you reach/)&&!thousand&&short&&!re(/نهائي|عمر/)){topic='thousand';return reply('تقصد إذا وصلت للألف؟ بأخذ الكرة للبيت وبطلب من العيال يوقّعون عليها هالمرة.','If you mean reaching a thousand, I’d take the ball home and have the kids sign it for a change.')}
+ if(re(/لو صرت|لو تحولت|لو كنت (قط|كلب|كره)|what if you were a /)&&!cup&&!thousand)return null
+ if(re(/وش شعور|كيف حسيت|احساسك|how did you feel/)&&cup){topic='cup';act='emotion';return reply('تقهر، خصوصًا وأنت تعرف إن الفرصة ما ترجع إلا بعد أربع سنين. يوم طلعنا من قطر ما قدرت أخفي دموعي.','It hurts knowing the next chance is four years away. I couldn’t hide the tears in Qatar.')}
+ if(cup&&re(/اول هدف|اول قول|first goal/)){topic='cup';act='first';return reply('ضد إيران في 2006 من نقطة الجزاء. ديكو سجل الأول وأنا حطيت الثاني.','Against Iran in 2006, from the spot. Deco got the opener and I scored the second.')}
+ if(cup&&re(/لو فزت|لو حققت|لو اخذت|لو جبت|if you won/)){topic='cup';return reply('كنت برفعه وأدور أمي في المدرج. وبعدها؟ بمر على كل واحد كتب لي «وين المونديال؟» 😂','I’d lift it and look for my mother in the crowd. Then I’d reply to every “where’s your World Cup?” message.')}
+ if(!cup&&re(/يورو 2016|يورو2016|نهائي اليورو|يورو فرنسا|euro 2016|euro final|اصابتك في النهائي/)||prev==='euro'&&!cup&&side<0&&follow&&re(/مين|هدف|سجل|ليش|اصاب|ضد|who|why|score/)){
+   topic='euro'
+   if(re(/مين|هدف|سجل|who|score/))return reply('إيدر، الدقيقة 109، من خارج المنطقة. وأنا مصاب على الخط قفزت كأني اللي سجلت.','Éder, 109th minute, from outside the box. I was injured on the sideline and jumped like I’d scored it.')
+   return reply('طلعت مصاب في الشوط الأول ضد فرنسا. شفت باقي النهائي من الخط وفزنا 1–0 بعد التمديد. يومها الكابتن صار مساعد مدرب. 😂','Injured in the first half against France. I watched us win 1–0 in extra time from the sideline. Captain turned assistant coach.')}
+ if(re(/امم اوروبا|دوري الامم|nations league/)&&!cup){topic='nations';return reply('فزنا بدوري الأمم في 2019 ضد هولندا، وفي 2025 ضد إسبانيا. في النهائي الثاني سجلت التعادل 2–2 وحسمناها بالترجيح.','We won the Nations League against the Netherlands in 2019 and Spain in 2025. I made it 2–2 in that second final and we won on penalties.')}
+ if(!cup&&re(/اول مباراه|اول ظهور|debut|first match|first game/)){
+   topic='debut'
+   if(side===4)return reply('أول مباراة لي مع البرتغال كانت ودية ضد كازاخستان في أغسطس 2003. دخلت بدل فيغو.','My Portugal debut came against Kazakhstan in August 2003. I came on for Luís Figo.')
+   if(side===1)return reply('بولتون في أولد ترافورد، أغسطس 2003. دخلت بديل وفزنا 4–0. الجمهور عرف الرقم قبل ما يحفظ الاسم.','Bolton at Old Trafford, August 2003. I came off the bench in a 4–0 win. The crowd knew the number before the name.')
+   return reply('أول ظهور رسمي لي مع سبورتينغ كان ضد إنتر في تصفيات الأبطال في أغسطس 2002. لو تقصد يونايتد أو المنتخب قل لي.','I made my Sporting debut against Inter in Champions League qualifying in August 2002. Did you mean United or Portugal?')}
+ if(!cup&&re(/اول هدف|اول قول|first goal/)&&side>=0){
+   topic='first'
+   if(side===4)return reply('أول هدف دولي لي كان رأسية ضد اليونان في افتتاح يورو 2004. خسرنا 2–1، يعني فرحتي ما كملت.','My first Portugal goal was a header against Greece in the Euro 2004 opener. We lost 2–1, so mixed feelings.')
+   if(side===0)return reply('أول هدف رسمي مع ريال مدريد كان بلنتي ضد ديبورتيفو لاكورونيا، أغسطس 2009. فزنا 3–2.','My first competitive Madrid goal was a penalty against Deportivo in August 2009. We won 3–2.')
+   if(side===2)return reply('أول أهدافي ليوفنتوس كانت ضد ساسولو في سبتمبر 2018. انتظروني أسجل واحد وعطيتهم اثنين.','Sassuolo in September 2018. They were waiting for my first Juventus goal. I gave them two.')
+   if(side===3)return reply('أمام موريرينسي في أكتوبر 2002. سجلت اثنين مع سبورتينغ ذاك اليوم.','Against Moreirense in October 2002. I scored twice for Sporting that day.')
+   return reply('ضربة حرة ضد بورتسموث في نوفمبر 2003. الأولى من 145 هدف مع يونايتد.','A free kick against Portsmouth in November 2003. The first of 145 for United.')}
+ if(re(/هدفك ال?900|900 هدف|هدف رقم 900|900th goal/)){topic='900';return reply('التسعمية جت ضد كرواتيا في سبتمبر 2024، من عرضية نونو مينديش. هذي لحظة تنسى فيها كل الاحتفالات وتنزل على ركبك.','Number 900 came against Croatia in September 2024 from a Nuno Mendes cross. One of those moments when you forget every celebration.')}
+ if(re(/بوشكاش|بوسكاش|puskas|هدف بورتو|porto goal/)){topic='porto';return reply('تسديدة بورتو مع يونايتد في 2009 جابت أول جائزة بوشكاش. من هالمسافة غيري يدور تمريرة.','My long shot for United against Porto won the first Puskás Award in 2009. From there most players look for a pass.')}
+ if(re(/الحذاء|ذهبي|بالون|ballon|golden shoe/)&&re(/اول|سنوات|متي|first|when|years/)&&!re(/حذاء|shoe/)){topic='gold';return reply('أول كرة ذهبية في 2008 مع يونايتد. ثم 2013 و2014 و2016 و2017 مع مدريد.','First Ballon d’Or in 2008 at United. Then 2013, 2014, 2016 and 2017 at Madrid.')}
+ if(re(/نصيحه|تنصحني|كيف اتدرب|اطور نفسي|كيف اصير|advice|how do i improve/)&&re(/مهاجم|تسديد|انهاء|قدم|striker|finish|shoot/)){topic='tips';return reply('قبل ما توصلك التمريرة طالع وين الحارس. بعدها حاول تخلص بلمستين. جرّب عشر كرات وقل لي كم وحدة احتجت فيها لمسة ثالثة.','Check the keeper before the pass arrives. Finish in two touches. Try ten balls and count how often you needed a third.')}
+ if(re(/اخاف|توتر|متوتر|اضغط|الضغط|nervous|pressure/)&&re(/بلنتي|مباراه|جمهور|نهائي|العب|penalty|match|final/)){topic='pressure';return reply('أول دقيقة لا تفكر في المدرج كله. اختر شي واحد تقدر تسويه، مثل أول تمريرة صح. متى يجيك التوتر أكثر، قبل البداية ولا إذا ضيّعت؟','Give yourself one job like completing your first pass. When do the nerves hit, before kickoff or after a miss?')}
+ if(re(/ليش.*سي+و|معني سي+و|سي+و.*تعني|احتفاليه سي|siu+ mean|why siu/)){topic='siu';return reply('أصلها «sí» يعني نعم بالإسباني. مدّ الصوت وخلّ سبعين ألف واحد يردون معك، وتفهم الباقي.','It comes from “sí”, Spanish for yes. Stretch it out with a stadium shouting back and you’ll get the idea.')}
+ if(prev==='thousand'&&re(/^(طيب |و)?(بعدين|بعدها|بعد الالف|بعدها وش|then what|what next)$/)){topic=prev;act='after';return reply('بعدها؟ 1001. تخيّل أوصل للألف وأقول لزميلي لا تمرّر لي خلاص!','Next? 1,001. Imagine me telling a teammate to stop passing because I hit a thousand!')}
+ if(prev==='cup'&&re(/^(طيب |و)?(فرنسا|2006|فرنسا 2006|france)$/)){topic=prev;return reply('فرنسا فازت 1–0 في نصف نهائي 2006. بلنتي زيدان حسم المباراة.','France won the 2006 semi-final 1–0. Zidane’s penalty decided it.')}
+ if(prev==='tally'&&re(/^(كلها|كل مسيرتك|الكل|اجمالي|كل شي|المجموع|all|total)$/)){topic='thousand';act='gap';return reply('ما عندي مجموع مباشر لكل المسيرة. اكتب آخر رقم عندك وأحسب لك الفارق عن الألف.','No live career total here. Give me your latest count and I’ll calculate the gap to a thousand.')}
+ if(prev==='unsure'&&re(/باقي|الف|gap/))return conversation(engine,'كم باقي للالف',l,next,raw)
+ if(prev==='debut'&&side>=0&&short)return conversation(engine,'اول ظهور '+sides[side][1],l,next,raw)
+ if(prev==='fav'&&last==='goal'&&re(/ليش|ليه|why/)){topic='fav';return reply('لأن تشجيع جمهورك متوقع. أما تصفيق ناس توك سجلت في مرماهم، هذي أصعب من المقصية نفسها.','Your own fans cheering is expected. Getting applause from the other side is harder than the kick.')}
+ if(clubs&&re(/كاس|مونديال|world cup/)){
+   topic='clubs';return reply('كأس العالم للأندية؟ أربع مرات، مع يونايتد في 2008 ومدريد في 2014 و2016 و2017. كذا حسبناها صح.','Four Club World Cups. United in 2008, Madrid in 2014, 2016 and 2017.')
+ }
+ if((cup&&thousand&&re(/ولا|او |تختار|rather| or /))||prev==='thousand'&&re(/ولا المونديال|or the world cup/)){
+   topic='choice';return reply('لو خيّرتني في هاللعبة بأختار المونديال. الألف أحطها باسمي، الكأس ترفعها دولة كاملة.','In that imaginary choice I’d take the World Cup. A thousand has my name on it. A whole country lifts that cup.')
+ }
+ if(thousand||(!cup&&prev==='thousand'&&follow&&side<0&&!messi&&re(/ليش|ليه|كيف|متي|اذا|احتف|وصل|بعد|باقي|كم|وش تسوي|تعتزل|مين|تهدي|وين|طيب|why|how|when|then|retire|celebrat|who|what if/))||re(/^(طيب )?(لو |اذا )?وصلت(ها)?( وش تسوي)?$/)&&prev==='tally'){
+   topic='thousand'
+   if(re(/ما وصل|ماوصل|ما جبت|ما قدرت|فشلت|never|don t reach|fall short/)){
+     act='miss';return reply('لو وقفت عند 999؟ بتقهرني، أكيد. بس ما راح أمسح مسيرة كاملة عشان كرة ضربت القائم.','Stuck on 999? Of course I’d be annoyed. One shot off the post wouldn’t erase my career.')}
+   if(re(/اعتز|تعتز|retire|stop playing/)){
+     act='retire';return reply('أعتزل أول ما أسجل؟ طيب لو باقي من المباراة عشر دقايق وفيها فرصة هاتريك؟ 😂 ما فيه وعد بالاعتزال عند رقم معيّن.','Retire on the spot? What if there are ten minutes left and I’m on a hat-trick? No retirement promise comes with that number.')}
+   if(re(/باقي|كم بقا|كم ناقص|كم بق|وصلت ولا|وصلت ال|هل وصل|متي|كم لك|حاليا|how many|how far|yet|when will|have you/)&&!re(/لو |اذا |وش تسوي|what if/)){
+     act='gap';return reply('ما عندي عدّاد مباشر هنا. عطِني آخر مجموع شفته، مثل «أنا شفت 980»، وأحسب لك الباقي للألف.','No live counter here. Send the latest total you saw, like “980”, and I’ll work out the gap to 1,000.')}
+   if(re(/تهدي|لمين|لمن |dedicate|who/)){
+     act='dedicate';return reply('لو جت، بأهديها لأهلي. واللي يمرّر لي الهدف الألف له صورة معي، هذي لحالها جائزة. 😏','I’d dedicate it to my family. Whoever sets it up gets a photo with me. Quite a prize.')}
+   if(why&&!re(/احتف|تحتفل|celebrat/)){
+     act='why';return reply('تخيل تسجل 50 هدف كل سنة. تحتاج 20 سنة عشان تجيب ألف. عرفت ليه الرقم يعجبني؟','Imagine scoring 50 every year. You’d need twenty years. Now you know why I like that number.')}
+   act='celebrate';return reply('لو سجلت الألف؟ بآخذ الكرة وأخلي المدرج كله يسوي سيّو معي. وبعدها أطلب من الحكم يبدأ بسرعة، أبي 1001. 😂','If I hit 1,000? I’d grab the ball, make the whole stadium do the SIUUU, then ask for a quick restart. I want 1,001.',['بخلي عيالي يكتبون 1000 على الكرة. وبكرة إذا سألني المدرب وش هدفك؟ أقوله زِد واحد.','I’d let my kids write 1,000 on the ball. Next morning the coach asks for my target? Add one.'])
+ }
+
+ if(prev==='thousand'&&last==='gap'&&q.match(/(?:^| )([0-9]{3,4})(?: |$)/)){
+   topic='thousand';act='gap';const v=Number(q.match(/(?:^| )([0-9]{3,4})(?: |$)/)[1])
+   return v<1000?reply('على رقمك باقي '+(1000-v)+' هدف. الحين فهمت ليه أطلب كل بلنتي؟','On your count, '+(1000-v)+' left. Now you know why I want every penalty.'):reply('بحسب رقمك وصلنا! هذا حساب على كلامك، ما عندي تحديث مباشر.','That would put me there on your count. I can’t verify it live.')
+ }
+ if(cup||prev==='cup'&&follow&&!national&&side<0&&!thousand&&re(/ليش|ليه|كيف|متي|اخر|اول|كم|مين|مسي|ميسي|حقق|جبت|تبكي|زعل|تندم|حلم|نسخ|اهداف|طلع|خسر|عالم|كاس|قطر|2022|2026|المغرب|اسبانيا|why|how|who|last|first|lost|messi|goals|when|regret/)){
+   topic='cup'
+   if(re(/ميسي|messi|مسي /)){
+     act='rival';return reply('ليو رفعها في قطر، يستاهل. بس شوف المفارقة، جاي تحتفل بإنجازه في محادثتي أنا. 😂','Leo lifted it in Qatar. He earned it. Funny how you came to my chat to celebrate his trophy.',['المونديال له، ما راح أجادلك. بس إذا كأس واحد يحسم كل نقاش، ليه للحين تحاول تقنعني؟','He has the World Cup. If one trophy ends every debate, why are you still here arguing?'])}
+   if(re(/نادي|هدف|اهداف|سجل|نسخ|شاركت|مبار|goals|score|appearances|games|editions|played in/)&&!re(/وين كاس|ما جبت|ما حقق/)){
+     act='stats';return reply('11 هدف في 27 مباراة. سجلت في ست نسخ من 2006 إلى 2026. تبي أول هدف ولا قصة آخر مشاركة؟','11 goals in 27 games. I scored in six editions from 2006 to 2026. First goal or final campaign?')}
+   if(re(/اول|first/)){act='first';return reply('أول هدف لي في المونديال كان بلنتي ضد إيران في 2006. كان عمري 21 سنة.','My first World Cup goal was a penalty against Iran in 2006. I was 21.')}
+   if(re(/قطر|المغرب|2022|morocco|qatar/)){act='qatar';return reply('المغرب فاز علينا 1–0 في ربع نهائي قطر 2022. النصيري سجل برأسه. للحين توجع، وأعطيهم حقهم.','Morocco beat us 1–0 in the 2022 quarter-final. En-Nesyri’s header. Still hurts, but credit to them.')}
+   if(re(/اخر|اسبانيا|2026|مين|طلع|خسر|last|spain|who|lost/)&&!re(/ما حققت/)){act='exit';return reply('آخر مشاركة كانت في 2026. إسبانيا فازت علينا 1–0 في دور الـ16. مو كل نهاية تجي على كيفي.','My last World Cup was 2026. Spain beat us 1–0 in the round of 16. Even I don’t get to write every ending.')}
+   if(re(/اقرب|وصلت|افضل نتيجه|closest|best finish/)){act='best';return reply('أقرب مرة لي كانت في 2006. وصلنا نصف النهائي وخسرنا من فرنسا بهدف زيدان من نقطة الجزاء.','Closest I got was 2006. We made the semi-final and lost to France on Zidane’s penalty.')}
+   if(re(/تحس|زعل|بكيت|تبكي|تندم|حلم|regret|cry|hurt/)){act='emotion';return reply('إيه، توجع. في قطر طلعت أبكي، عشان كنت أبي أرجع بالكأس للبرتغال. الغرور ما يمنعك تحلم.','It hurt. I left in tears in Qatar because I wanted to take that trophy home. Confidence doesn’t cancel heartbreak.')}
+   if(why||re(/ليش|ليه |لماذا|why /)){
+     act='why';return reply('ما فيه سبب واحد لست مشاركات. في 2006 وقفتنا فرنسا في نصف النهائي، وفي 2022 وقفنا المغرب في ربع النهائي. أي مباراة تقصد؟','Six tournaments don’t have one explanation. France stopped us in the 2006 semi-final, Morocco in the 2022 quarters. Which match do you mean?')}
+   if(/هه/.test(s)||re(/هه|طقطق|وين|فين|ماعند|ما عند|ما جبت|ماجبت|ما معك|ماعندك|ما اخذت|مااخذت|مش عندك|ما عندك|ما قدرت|محروم|ما فزت|ماحقق|ما حقق|بدون|صفر|عندكش|where|zero|haha|no world|never won|without/ )||/[😂🤣]/.test(raw)){
+     act='tease';return reply('إيه، خزانتي ناقصها المونديال. بس واضح إنك فتّشت بين كل هالكؤوس لين لقيت شي تطقطق فيه. 😂','Yes, the World Cup shelf is empty. Took you a while to get past all the other trophies to find it. 😂',['ما جبتها، صح. بس لا تطوّل عند الرف الفاضي، وراك خمس كؤوس أبطال تحتاج تلميع. 😏','You got me. Now step away from the empty shelf. Those five Champions League cups need polishing.'],['لو حسبوا عدد المرات اللي تذكّروني فيها بالمونديال كان فزت فيه كل أسبوع. 😂','If reminders counted, I’d win it every week. 😂'])}
+   return reply('ما فزت بكأس العالم مع البرتغال. أقرب مشاركة كانت نصف نهائي 2006. أما إذا بتسأل عن الأندية، فهذي أربع.','I never won the World Cup with Portugal. My closest run was the 2006 semi-final. Club World Cups? Four.')
+ }
+ const outside=re(/برا الملعب|بعيد عن|غير الكور|غير الكر|خارج الملعب|غير القدم|خارج الكر|خارج الكور|outside|besides football|apart from/)
+ const onfield=re(/بالملعب|في الملعب|بالكوره|بالكره|في الكور|في الكر|on the pitch|in football/)
+ if((fav&&!re(/تحبني|تحب ميسي|تحب ليو|ولا | او | or |love me|love messi/))||prev==='fav'&&!cup&&side<0&&!re(/number|ballon|عن ميسي|هدف سجلت/)&&(why||outside||onfield||re(/غيرها|وبعد|وغير|البيت|عائل|اهلك|غيرهم|else|family/))||outside&&short){
+   topic='fav'
+   if(re(/هدف|goal|لقطه/)){act='goal';return reply('لو بتخليني أختار لقطة وحدة، باختار مقصية تورينو ضد يوفنتوس. تخيّل جمهور خصمك يقوم يصفق لك!','If I get one pick, my bicycle kick in Turin against Juventus. Imagine getting a standing ovation from the opposition.')}
+   if(re(/اكله|اكل|وجبه|food|dish/)){act='food';return reply('من الأكلات اللي أحبها الباكالاو، سمك القد بالطريقة البرتغالية. وأنت وش بتعزمني عليه؟','I like bacalhau, Portuguese salt cod. What would you put on the table?')}
+   if(re(/لاعب|نادي|فريق|لون|اغنيه|فيلم|player|club|colour|color|movie|song/)){act='pick';return reply('ما عندي اختيار واحد موثّق لهالسؤال. عطِني خيارين وخلّنا نلعبها، بس لا تختار لي الإجابة.','I don’t have one confirmed favourite for that. Give me two choices and let’s play.')}
+   if(outside||!re(/غير اهلك|غير عائلتك/)&&re(/عائل|اهلك|family|البيت/)){act='family';return reply('برا الملعب؟ وقتي مع أهلي وعيالي. في البيت ما ينفع أقول عندي خمس كرات ذهبية عشان أفوز عليهم في لعبة. 😂','Off the pitch? Time with my family. Five Ballons d’Or won’t get the kids to let me win a game.')}
+   if(onfield||re(/غيرها|غيرهم|غير اهلك|else/)){act='pitch';return reply('هدف الفوز في آخر دقيقة، خصوصًا في ملعب الخصم. فيه ثانية صمت قبل ما يبدأ جمهورنا يصيح، هذي لحالها قصة.','A last-minute winner away from home. That second of silence before our fans erupt is special.')}
+   if(why){act='reason';return last==='pitch'?reply('لأنك في ثانية تغيّر نتيجة المباراة وكل العناوين اللي كانوا كاتبينها عنك.','Because one second changes the score and every headline they had ready.'):reply('لأن عيالي يستقبلوني بنفس الحماس سواء رجعت بكأس أو رجعت خسران. هذي ما تشتريها بجائزة.','Because the kids welcome me home the same way after a defeat as after a trophy.')}
+   if(re(/شي|اكثر|احب|يسعد|يفرح|تعشق|most|favo|happy|وش تحب|ايش تحب/))return reply('أهلي وعيالي قبل كل شيء. وفي الملعب؟ أحب أشوف الحارس يطير بكل طوله والكرة تدخل من أطراف أصابعه. 😏','Family first. On the pitch? Seeing a keeper at full stretch and the ball still sneaking past his fingertips.',['جمعة البيت بعد السفر. وإذا قصدك الكورة، عطِني نهائي والنتيجة تعادل وباقي دقيقة.','Coming home after a trip. If you mean football, give me a tied final with a minute left.'])
+ }
+ if(re(/اعتز|تعتزل|retir|stop playing/)&&!messi){
+   topic='retire';return reply('مع البرتغال اعتزلت دوليًا في نوفمبر 2026 بعد 234 مباراة. أما تعليق الحذاء نهائيًا، ما عندي تاريخ مؤكد هنا.','I retired from Portugal duty in November 2026 after 234 caps. I don’t have a confirmed date for hanging up my boots altogether.')}
+ if(re(/ماديرا|طفول|صغرك|عمر 12|عمرك 12|غادرت|تركت اهلك|بدايتك|childhood|madeira|left home|early life/)&&!re(/ولدت|ميلاد|born/ )||prev==='home'&&why){
+   topic='home';return why&&prev==='home'?reply('لأن أكاديمية سبورتينغ كانت في لشبونة. تخيل عمرك 12 وتترك أهلك وجزيرتك عشان فرصة محد يضمنها لك.','Sporting’s academy was in Lisbon. Imagine leaving your island and family at twelve for a chance nobody could guarantee.'):reply('كبرت في فونشال بجزيرة ماديرا. بعمر 12 تركت الجزيرة ورحت لشبونة عشان سبورتينغ. أصعب خطوة؟ أودّع أهلي.','I grew up in Funchal on Madeira. At twelve I left for Sporting in Lisbon. Hardest step? Saying goodbye to my family.')}
+ if(re(/رونالد ريغان|ريجان|سموك|سبب اسمك|اسم رونالدو|named after|name ronaldo/)){topic='name';return reply('اسم رونالدو جاي من رونالد ريغان، أبوي كان معجب فيه. الحين إذا قلت رونالدو، مين يجي في بالك؟','Ronaldo comes from Ronald Reagan, whom my father admired. Now who comes to mind when you hear Ronaldo?')}
+ if(re(/ليش.*(7|سبعه)|سر.*(7|سبعه)|رقم سبعه|رقمك|رقم 7|why.*seven|why.*7|shirt number/)||prev==='shirt'&&why){
+   topic='shirt';return reply('كنت ألبس 28 مع سبورتينغ. فيرغسون عطاني 7 في مانشستر، وهو رقم لبسه بيست وكانتونا وبيكهام. ضغط؟ أحلى هدية.','I wore 28 at Sporting. Ferguson gave me seven at United, after Best, Cantona and Beckham. Pressure? Best gift he could give me.')}
+ if(re(/مقصيه|مقصيتك|دبل كيك|bicycle kick|overhead kick/)&&!re(/لو صرت|what if/)||prev==='kick'&&follow&&re(/مين|متي|كيف|سنه|ضد|الحارس|الفريق|رفع|صنع|وين|who|where|when|keeper|assist/)){
+   topic='kick'
+   if(re(/الحارس|بوفون|keeper/))return reply('بوفون. تخيل تحتاج تسوي مقصية عشان تعدّي واحد مثله.','Buffon. Sometimes you have to go upside down to beat a keeper like that.')
+   if(re(/صنع|رفع|مرر|assist|cross/))return reply('داني كارفاخال رفعها من اليمين. هو شافني في المنطقة، ما أظن توقع يشوفني في الهواء كذا.','Dani Carvajal crossed from the right. I doubt he expected to find me that high up.')
+   return reply('تورينو، 3 أبريل 2018، ريال مدريد ضد يوفنتوس. كارفاخال رفعها وسجلتها مقصية على بوفون. فزنا 3–0 وجمهورهم وقف يصفق.','Turin, 3 April 2018. Carvajal crossed, I went overhead past Buffon. Real Madrid won 3–0 against Juve and their fans applauded.')
+ }
+ if(re(/ابطال|تشامبيونز|champions league|ucl/)&&!messi||prev==='ucl'&&follow&&stat&&side<0){
+   topic='ucl'
+   if(re(/موسم واحد|بموسم|single season/))return reply('17 هدف في نسخة 2013–14. فيه مهاجمين يحتاجون مسيرة أوروبية كاملة عشانها.','17 goals in 2013–14 alone. Some forwards need an entire European career for that.')
+   if(side>=0&&side<3&&re(/هدف|سجل|goal|score/))return reply('مع '+sides[side][1]+' سجلت '+[105,21,14][side]+' هدف في دوري الأبطال. إجمالي البطولة 140.','My Champions League tally for '+sides[side][2]+' was '+[105,21,14][side]+'. Overall, 140.')
+   return reply('140 هدف في دوري الأبطال، وخمس بطولات. الأولى مع يونايتد 2008، وأربع مع مدريد في 2014 و2016 و2017 و2018.','140 Champions League goals and five titles. United in 2008, then Madrid in 2014, 2016, 2017 and 2018.')
+ }
+ if(re(/كم هدف عندك|كم قول|كم اهداف|كم (هدف|جبت|سجلت)|اهدافك|مجموع اهداف|how many goals|total goals|career goals/)&&side<0&&!re(/نصر|نادي|ضد|ميسي|سنه|موسم|مرمي|اول|هاتريك|nassr|against|season/)&&!prev.startsWith('team')){
+   topic='tally';return reply('تقصد كل مسيرتي ولا فريق معيّن؟ ما عندي مجموع حي. اكتب «مدريد» أو «المنتخب» مثلًا وأعطيك الأرقام.','My whole career or one team? I don’t have a live counter. Try Madrid or Portugal for specific numbers.')}
+ if(side>=0&&!messi&&!re(/ضد|امام|هاتريك|اول هدف|فيرغ|برشلونه|مع من|against|first goal|ferguson|hat trick|لقب|بطول|الدوري|league|يورو|euro|ناديك|صديق|زميل|رفيق|لاعب|teammate|player/) && (stat||short||prev==='tally')||prev.startsWith('team')&&side<0&&short&&/^(طيب |و)?(كم|متي|اي سنه|كم سنه|كم هدف|كم مباراه|الاهداف|في اي سنه|كم معدل|كم معدلك|when|how many|goals|games|average)$/.test(q)){
+   const i=side>=0?side:Number(prev.slice(4)),[,a,b,g,n,y,arNote,enNote]=sides[i];topic='team'+i
+   if(re(/معدل|average/))return reply('مع '+a+' معدلي '+(g/n).toFixed(2)+' هدف للمباراة. احسبها، '+g+' على '+n+'.','For '+b+', '+(g/n).toFixed(2)+' goals per match. Divide '+g+' by '+n+'.')
+   return reply('مع '+a+' سجلت '+g+' هدف في '+n+' مباراة ('+y+'). '+arNote,'For '+b+': '+g+' goals in '+n+' games ('+y+'). '+enNote)
+ }
+ if(re(/ما (فهمت|عرفت اشرح)|مدري كيف|مو عارف|نسيت اسمه|ذاك الهدف|اللي طرت|يوم طرت|ذاك القول|الحركه ذيك|ذاك الكاس|that goal|that one|can t explain/)){
+   topic='clarify';return reply('تقصد المقصية ضد يوفنتوس، ولا الفاول ضد إسبانيا، ولا قفزة سامبدوريا؟ قل «الأولى» أو «الثانية» أو «الثالثة»، أو عطِني تفصيل صغير.','The overhead kick against Juve, the Spain free kick or the Sampdoria leap? Say first, second or third, or give me one clue.')}
+ if(prev==='clarify'){
+   if(re(/اول|first|1/))return conversation(engine,'مقصيه',l,next,raw)
+   if(re(/ثاني|second|2/))return conversation(engine,'فاول اسبانيا',l,next,raw)
+   if(re(/ثالث|third|3/))return conversation(engine,'سامبدوريا',l,next,raw)
+ }
+ if(re(/سامبدوريا|قفزت|علقت بالهواء|sampdoria/)){topic='leap';return reply('رأسية يوفنتوس ضد سامبدوريا في ديسمبر 2019. أليكس ساندرو رفعها من اليسار. يوم نزلت كانت الكرة في الشباك.','That Juventus header against Sampdoria in December 2019. Alex Sandro crossed from the left. By the time I landed, it was in.')}
+ if(re(/فاول اسبانيا|حائط|دقيقه 88|فوق الجدار|spain free kick/)){topic='spain';return reply('ضد إسبانيا في 2018، فاول في الدقيقة 88 على دي خيا. كملت الهاتريك وتعادلنا 3–3.','Spain, 2018. Free kick past De Gea in the 88th minute. Hat-trick complete, 3–3.')}
+ if(prev==='unsure'&&re(/اهداف|قول|goal/))return conversation(engine,'كم سجلت',l,next,raw)
+ if(re(/^(طيب |و)?(كم|متي|وينه|وش عنه|كم عندك|كم جبت|كم وصلت|how many|when)$/)){topic='unsure';return reply('تقصد عدد الأهداف، البطولات، ولا كم باقي للألف؟','Goals, trophies, or how many to reach 1,000?')}
+ return null
+}
+
 function Engine(){this.used={};this.lastLang='en';this.mood=0;this.memory={}}
 Engine.prototype.restore=function(h){for(let [who,text] of h)if(who==='me')this.reply(text)}
 Engine.prototype.reply=function(raw){
@@ -309,6 +480,10 @@ Engine.prototype.reply=function(raw){
  if(/^(كرر|كرر كلامك|وش قلت|عيد|repeat|say that again)$/.test(s)&&this.previous)return out(this.previous)
  if(/^(وش قلت لك|وش سالتك|what did i ask|اخر سؤال)$/.test(s))return this.last?say('قلت لي «'+this.last+'»','You said “'+this.last+'”'):say('تونا بدأنا.','We just started.')
  this.last=raw
+ const intentReply=conversation(this,s,l,next,raw)
+ if(intentReply){this.previous=intentReply.text;return intentReply}
+ this.subject='';this.intent=''
+
  if(this.quiz&&/^(9|٩|تسعه|nine|seven|7|٧|سبعه|مدري)$/.test(s)){this.quiz=false;return /^(9|٩|تسعه|nine)$/.test(s)?say('صح! 9 في موسم 2009–10. واضح إنك تتابع.','Correct! Nine in 2009–10. You know your history.'):say('توقعتك تقولها. لبست 9 أول موسم في مدريد.','I wore nine in my first Madrid season.')}
  if(test('اختبرني|تحداني|quiz'))this.quiz=true
  if(Math.abs(this.mood)===2&&!test('مزاجك|your mood|are you angry|زعلان مني'))this.mood=Math.sign(this.mood);
