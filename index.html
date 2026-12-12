@@ -38,6 +38,11 @@
 #memeGrid img{display:block;width:100%;height:100%;object-fit:contain}
 .sentMeme img{width:min(42vw,168px);height:175px;object-fit:contain;object-position:right center;border-radius:14px}
 @media(max-width:360px){#memeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style>
+.name a.ig,.intro h1 a.ig{display:inline-flex;align-items:center;gap:.27em;white-space:nowrap}
+.seven{display:inline-grid;place-items:center;background:#159ffa;color:#07121f;font:900 italic .72em/1 Arial;width:1.4em;height:1.4em;clip-path:polygon(50% 0,61% 9%,75% 6%,81% 19%,94% 25%,91% 39%,100% 50%,91% 61%,94% 75%,81% 81%,75% 94%,61% 91%,50% 100%,39% 91%,25% 94%,19% 81%,6% 75%,9% 61%,0 50%,9% 39%,6% 25%,19% 19%,25% 6%,39% 9%)}
+#aiMode{font-size:0;width:36px;height:36px;padding:0;flex:none}
+#aiMode:after{content:"✦";font-size:20px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -63,10 +68,10 @@
     </button>
     <a class="ig ava sm" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram"><svg><use href="#face"/></svg><span class="on"></span></a>
     <div class="who">
-      <div class="name"><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo</a></div>
-      <div class="sub">cristiano</div><span hidden id="statusText"></span>
+      <div class="name"><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo<span class="seven" aria-hidden="true">7</span></a></div>
+      <div class="sub">cristiano · Parody</div><span hidden id="statusText"></span>
     </div>
-    <button id="aiMode" type="button" aria-pressed="false" title="Open questions via Puter">AI off</button><button class="round" data-fun="call" aria-label="Call">
+    <button id="aiMode" type="button" aria-pressed="false" aria-label="AI replies via Puter" title="AI replies via Puter">AI off</button><button class="round" data-fun="call" aria-label="Call">
       <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
     <button class="round" data-fun="video" aria-label="Video call">
@@ -77,11 +82,9 @@
   <section class="scroll" id="scroll">
     <div class="intro">
       <a class="ig ava lg" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram"><svg><use href="#face"/></svg><span class="on"></span></a>
-      <h1><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo</a></h1>
+      <h1><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo<span class="seven" aria-hidden="true">7</span></a></h1>
       <p class="meta">cristiano</p>
-      <p class="meta">679M followers · 4.1K posts</p>
-      <p class="meta dim">Instagram stats snapshot · Not live</p>
-      <button class="link" data-fun="about">About this chat</button>
+      <p class="meta">≈679M followers · 4.1K posts</p>
       <div class="actions"><a href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer">View Instagram ↗</a><button type="button" onclick="document.querySelector('.scroll').scrollTop=100000; document.querySelector('form input,form textarea').focus()">Message</button></div>
     </div>
     <div class="chat" id="chat" aria-live="polite" aria-label="Conversation"></div>
@@ -102,7 +105,6 @@
     </div>
     <button type="submit" class="send" id="send" hidden>Send</button>
   </form>
-  <p class="foot">Simulated chat · Not affiliated with Cristiano Ronaldo · Local history · AI mode shares new chats with Puter.</p>
 </main>
 
 <script src="engine.js?v=talk10"></script>
