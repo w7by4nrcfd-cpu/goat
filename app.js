@@ -126,8 +126,30 @@
       b.onclick=()=>{show('preview');selected=n;player.poster='poster'+n+'.jpg';player.src='clip'+n+'.mp4';player.play().catch(()=>{})}
       by('clips').append(b)
     })
+    const reactions = [
+      'حطيت ترامب والنسر والبرجر عشان تغطي عليّ، وبرضه أول واحد شفته أنا 😂',
+      'تقول يصفقون لي مهما سويت؟ طيب ليه أنت حافظ حتى متى ابتسمت؟ 😂',
+      'جمعت طيحاتي في ١٩ ثانية؟ جرّب تجمع أهدافي وعلّمني كم جزء يطلع معك 😏',
+      'أنا وليو لعبنا كلاسيكو، وأنت رجعت البيت سويت لنا مسلسل تركي 😭'
+    ]
     by('shareClip').onclick=()=>{
-      if(page==='preview')addMsg('clip',selected)
+      if(page==='preview'){
+        if(busy){
+          const send=by('shareClip')
+          send.disabled=true
+          send.textContent='Waiting…'
+          const retry=setInterval(()=>{
+            if(!busy||!dialog.open||page!=='preview'){
+              clearInterval(retry)
+              send.disabled=false
+              send.textContent='Send'
+            }
+          },150)
+          return
+        }
+        addMsg('clip',selected)
+        botSay(reactions[selected-1],uiLang)
+      }
       if(page==='photo'&&photo)addMsg('localPhoto',photo,true)
       exit();scroll()
     }
