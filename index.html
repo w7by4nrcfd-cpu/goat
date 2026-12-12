@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cristiano Ronaldo · Unofficial fan chat</title>
+<title>Cristiano Ronaldo · Unofficial chat simulation</title>
 <meta name="description" content="Chat with Cristiano Ronaldo, a fictional, hilariously arrogant football star. He answers in English and Arabic. Entertainment only, not a real person.">
 <meta name="theme-color" content="#0b0d12">
-<meta property="og:title" content="Cristiano Ronaldo · Unofficial fan chat">
+<meta property="og:title" content="Cristiano Ronaldo · Unofficial chat simulation">
 <meta property="og:description" content="Ask him anything. He will tell you he's the best. Fictional character, entertainment only.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23141824'/%3E%3Cpath d='M14 44 L18 22 L27 33 L32 17 L37 33 L46 22 L50 44 Z' fill='%23f5c451'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -14,9 +14,9 @@
 :root{--bg:#0d1014;--muted:#a2a9b4;--btn:#282d34}
 .top{gap:8px;padding-inline:10px;border-bottom-color:#ffffff0b}
 .ava.sm{padding:2px;background:conic-gradient(#d925ba,#fe3953,#ffd347,#ff6b25,#d925ba)}
-.sm svg{border:2px solid var(--bg)}.on,.intro .fan{display:none}
-.fan{font-size:9px;letter-spacing:.4px;color:#98caff;background:#19314c;padding:4px 5px;border-radius:5px}
-.sub{font-size:0}.sub:before{content:'cristiano';font-size:13px;color:#adb5c1}
+.sm svg{border:2px solid var(--bg)}.on{display:none}
+.ig{display:block;color:inherit;text-decoration:none}.ig:hover{opacity:.86}.ig:focus-visible{outline:2px solid #94baff;outline-offset:3px}
+.sub{font-size:12px;color:#b3bcc9}.sub span{color:#9ebaff}
 .intro{padding:clamp(14px,4vh,40px) 0 22px}
 .ava.lg{width:clamp(80px,13vh,120px);height:auto;aspect-ratio:1}
 .intro h1{font-size:22px;letter-spacing:-.45px}
@@ -48,10 +48,10 @@
     <button class="round" id="backBtn" aria-label="Start a new chat" title="New chat">
       <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="ava sm"><svg><use href="#face"/></svg><span class="on"></span></div>
+    <a class="ig ava sm" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram"><svg><use href="#face"/></svg><span class="on"></span></a>
     <div class="who">
-      <div class="name">Cristiano Ronaldo <span class="fan">FAN CHAT</span></div>
-      <div class="sub" id="statusText">Active now</div>
+      <div class="name"><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo</a></div>
+      <div class="sub">cristiano · <span>Unofficial simulation</span></div><span hidden id="statusText"></span>
     </div>
     <button class="round" data-fun="call" aria-label="Call">
       <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -63,13 +63,13 @@
 
   <section class="scroll" id="scroll">
     <div class="intro">
-      <div class="ava lg"><svg><use href="#face"/></svg><span class="on"></span></div>
-      <h1>Cristiano Ronaldo <span class="fan">FAN CHAT</span></h1>
+      <a class="ig ava lg" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram"><svg><use href="#face"/></svg><span class="on"></span></a>
+      <h1><a class="ig" href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer" aria-label="Cristiano Ronaldo on Instagram">Cristiano Ronaldo</a></h1>
       <p class="meta">cristiano</p>
       <p class="meta">679M followers · 4.1K posts</p>
-      <p class="meta dim">Unofficial simulation · Instagram stats snapshot</p>
+      <p class="meta dim">Instagram stats snapshot · Not live</p>
       <button class="link" data-fun="about">About this chat</button>
-      <div class="actions"><a href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer">View profile</a><button type="button" onclick="document.querySelector('.scroll').scrollTop=100000; document.querySelector('form input,form textarea').focus()">Message</button></div>
+      <div class="actions"><a href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer">View Instagram ↗</a><button type="button" onclick="document.querySelector('.scroll').scrollTop=100000; document.querySelector('form input,form textarea').focus()">Message</button></div>
     </div>
     <div class="chat" id="chat" aria-live="polite" aria-label="Conversation"></div>
   </section>
@@ -89,7 +89,7 @@
     </div>
     <button type="submit" class="send" id="send" hidden>Send</button>
   </form>
-  <p class="foot">Fictional character for entertainment · Chat history is saved in this browser.</p>
+  <p class="foot">Simulated chat · Not affiliated with Cristiano Ronaldo · Chat history is saved in this browser.</p>
 </main>
 
 <script src="engine.js"></script>
@@ -97,4 +97,5 @@
 <script>function showProfile(){if(document.querySelectorAll(".chat .msg").length<=1) document.getElementById("scroll").scrollTo({top:0,behavior:"instant"})}showProfile();document.getElementById("backBtn").addEventListener("click",showProfile)</script>
 </body>
 </html>
+
 
